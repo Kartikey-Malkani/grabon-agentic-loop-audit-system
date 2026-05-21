@@ -1,0 +1,38 @@
+[BATCH SUMMARY]
+active=0 completed=3 failed=1
+runtime_s=1.36 tool_calls=10 retries=2 fallbacks=0
+budget_calls=10/75 tokens=662/75000
+halt_reasons={'deal classification completed from compare_db_tool': 2, 'fatal failure on fetch_html_tool': 1}
+[BATCH TIMELINE SAMPLE]
+2026-05-19T20:11:59.733238+00:00 merchant=Myntra phase=OBSERVE tool=- latency_ms=13 success=None decision=None tokens=0
+2026-05-19T20:11:59.745698+00:00 merchant=Myntra phase=DECIDE tool=compare_db_tool latency_ms=45 success=None decision=HALT tokens=448
+2026-05-19T20:11:59.754719+00:00 merchant=Myntra phase=HALT tool=- latency_ms=0 success=None decision=None tokens=0
+2026-05-19T20:11:59.793494+00:00 merchant=Unknown Merchant phase=PLAN tool=- latency_ms=0 success=None decision=None tokens=0
+2026-05-19T20:11:59.794707+00:00 merchant=Unknown Merchant phase=PLAN tool=- latency_ms=0 success=None decision=None tokens=0
+2026-05-19T20:11:59.795941+00:00 merchant=Unknown Merchant phase=PLAN tool=fetch_html_tool latency_ms=0 success=None decision=None tokens=0
+2026-05-19T20:11:59.800903+00:00 merchant=Unknown Merchant phase=ACT tool=fetch_html_tool latency_ms=2 success=False decision=None tokens=38
+2026-05-19T20:11:59.802105+00:00 merchant=Unknown Merchant phase=OBSERVE tool=- latency_ms=2 success=None decision=None tokens=0
+2026-05-19T20:11:59.803857+00:00 merchant=Unknown Merchant phase=DECIDE tool=fetch_html_tool latency_ms=9 success=None decision=HALT tokens=0
+2026-05-19T20:11:59.809382+00:00 merchant=Unknown Merchant phase=HALT tool=- latency_ms=0 success=None decision=None tokens=0
+[BATCH RECOVERY SAMPLE]
+2026-05-19T20:11:58.616629+00:00 kind=RETRY merchant=Amazon details=transient failure on fetch_html_tool; retrying
+2026-05-19T20:11:59.336874+00:00 kind=HALT merchant=Amazon details=deal classification completed from compare_db_tool
+2026-05-19T20:11:59.754719+00:00 kind=HALT merchant=Myntra details=deal classification completed from compare_db_tool
+2026-05-19T20:11:59.809382+00:00 kind=HALT merchant=Unknown Merchant details=fatal failure on fetch_html_tool
+[EVAL TARGETS]
+scenario=recovery-429-backoff status=PASS phase=HALT halt_reason=deal classification completed from compare_db_tool
+scenario=happy-fallback-recovery status=PASS phase=HALT halt_reason=deal classification completed from compare_db_tool
+scenario=budget-max-tool-calls status=PASS phase=HALT halt_reason=tool-call budget exceeded
+scenario=impossible-invalid-merchant status=PASS phase=HALT halt_reason=fatal failure on fetch_html_tool
+[EVAL SUMMARY]
+tool_calls=13 retries=5 fallbacks=1
+halt_reasons={'deal classification completed from compare_db_tool': 2, 'tool-call budget exceeded': 1, 'fatal failure on fetch_html_tool': 1}
+[EVAL RECOVERY SAMPLE]
+2026-05-19T20:12:00.084446+00:00 kind=RETRY merchant=Rate Limit Merchant details=transient failure on fetch_html_tool; retrying
+2026-05-19T20:12:00.803727+00:00 kind=HALT merchant=Rate Limit Merchant details=deal classification completed from compare_db_tool
+2026-05-19T20:12:01.030528+00:00 kind=FALLBACK merchant=Fallback Shop details=persistent failure on fetch_html_tool; switching to fallback google_cache_tool
+2026-05-19T20:12:01.236276+00:00 kind=REPLAN merchant=Fallback Shop details=persistent failure on google_cache_tool; replanning
+2026-05-19T20:12:01.671640+00:00 kind=HALT merchant=Fallback Shop details=deal classification completed from compare_db_tool
+2026-05-19T20:12:02.033357+00:00 kind=RETRY merchant=Amazon details=transient failure on fetch_html_tool; retrying
+2026-05-19T20:12:02.629012+00:00 kind=BUDGET_HALT merchant=Amazon details=tool-call budget exceeded
+2026-05-19T20:12:02.680952+00:00 kind=HALT merchant=Invalid Merchant details=fatal failure on fetch_html_tool

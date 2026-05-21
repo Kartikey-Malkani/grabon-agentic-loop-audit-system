@@ -29,6 +29,10 @@ dist/
 *.tmp
 *.temp
 
+# Keep curated reviewer artifacts
+!sample_outputs/*.log
+!docs/sample_telemetry.log
+
 # OS and editor files
 .DS_Store
 Thumbs.db

@@ -1,0 +1,10 @@
+[BATCH SUMMARY]
+active=0 completed=3 failed=1
+runtime_s=1.36 tool_calls=10 retries=2 fallbacks=0
+budget_calls=10/75 tokens=662/75000
+halt_reasons={'deal classification completed from compare_db_tool': 2, 'fatal failure on fetch_html_tool': 1}
+[BATCH TIMELINE SAMPLE]
+2026-05-19T20:11:59.733238+00:00 merchant=Myntra phase=OBSERVE tool=- latency_ms=13 success=None decision=None tokens=0
+2026-05-19T20:11:59.745698+00:00 merchant=Myntra phase=DECIDE tool=compare_db_tool latency_ms=45 success=None decision=HALT tokens=448
+2026-05-19T20:11:59.754719+00:00 merchant=Myntra phase=HALT tool=- latency_ms=0 success=None decision=None tokens=0
+[...]
