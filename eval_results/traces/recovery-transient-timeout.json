@@ -1,0 +1,1460 @@
+{
+  "scenario_id": "recovery-transient-timeout",
+  "category": "failure_recovery",
+  "description": "Transient timeout recovery using the real tool retry and backoff flow.",
+  "seed": 16,
+  "merchants": [
+    [
+      "timeout-merchant",
+      "Timeout Merchant"
+    ]
+  ],
+  "notes": "",
+  "states": [
+    {
+      "run_id": "b47df971-8c0d-4994-8b32-cb099f9a61ee",
+      "merchant_id": "timeout-merchant",
+      "merchant_name": "Timeout Merchant",
+      "current_phase": "HALT",
+      "current_action": {
+        "tool_name": "compare_db_tool",
+        "arguments": {
+          "merchant_id": "timeout-merchant",
+          "merchant_name": "Timeout Merchant",
+          "step_index": 6,
+          "fallback_from": null,
+          "retry_count": 0,
+          "extracted_deals": [
+            {
+              "deal_id": "timeout-merchant-1",
+              "headline": "Slow deal - Code SLOW10",
+              "discount": "10",
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Slow deal - Code SLOW10",
+              "raw_text": "Slow deal - Code SLOW10"
+            },
+            {
+              "deal_id": "timeout-merchant-2",
+              "headline": "Slow deal - Code SLOW10",
+              "discount": "10",
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Slow deal - Code SLOW10",
+              "raw_text": "Slow deal - Code SLOW10"
+            }
+          ]
+        },
+        "timeout_seconds": 30.0,
+        "retry_policy": {
+          "max_attempts": 2,
+          "initial_backoff_seconds": 0.5,
+          "max_backoff_seconds": 8.0,
+          "jitter_ratio": 0.2,
+          "retry_on": [
+            "TRANSIENT"
+          ]
+        },
+        "expected_output": "compare_db_tool structured output"
+      },
+      "objective": "Audit merchant deal pages and classify deal state",
+      "plan": [
+        "fetch_html_tool",
+        "google_cache_tool",
+        "js_render_tool",
+        "parse_html_tool",
+        "extract_deals_tool",
+        "compare_db_tool"
+      ],
+      "observations": [
+        "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 4, \"token_estimate\": 27, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"origin fetch exceeded timeout\", \"details\": {\"merchant_id\": \"timeout-merchant\", \"latency_ms\": 100}}, \"retry_count\": 0, \"failure_kind\": \"TRANSIENT\", \"recovery_signal\": null}",
+        "{\"tool_name\": \"google_cache_tool\", \"success\": false, \"latency_ms\": 127, \"token_estimate\": 28, \"confidence\": 0.0, \"output_summary\": \"cache age_days=0\", \"payload\": {\"error\": \"google cache had no usable snapshot\", \"details\": {\"merchant_id\": \"timeout-merchant\", \"cache_key\": null}}, \"retry_count\": 0, \"failure_kind\": \"PERSISTENT\", \"recovery_signal\": \"fallback_required\"}",
+        "{\"tool_name\": \"js_render_tool\", \"success\": true, \"latency_ms\": 446, \"token_estimate\": 93, \"confidence\": 0.83, \"output_summary\": \"rendered nodes=8\", \"payload\": {\"tool_name\": \"js_render_tool\", \"merchant_id\": \"timeout-merchant\", \"merchant_name\": \"Timeout Merchant\", \"success\": true, \"latency_ms\": 443, \"token_estimate\": 64, \"confidence\": 0.83, \"source\": \"playwright-sim\", \"warnings\": [], \"rendered_html\": \"<html><body><section><article>Slow deal - Code SLOW10</article></section></body></html>\", \"render_time_ms\": 433, \"dom_nodes\": 8}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"parse_html_tool\", \"success\": true, \"latency_ms\": 22, \"token_estimate\": 152, \"confidence\": 0.9, \"output_summary\": \"parsed sections=2 malformed=0\", \"payload\": {\"tool_name\": \"parse_html_tool\", \"merchant_id\": \"timeout-merchant\", \"merchant_name\": \"Timeout Merchant\", \"success\": true, \"latency_ms\": 19, \"token_estimate\": 64, \"confidence\": 0.9, \"source\": null, \"warnings\": [], \"title\": \"Timeout Merchant\", \"meta_description\": \"\", \"sections\": [{\"heading\": \"Slow deal - Code SLOW10\", \"text\": \"Slow deal - Code SLOW10\", \"tag\": \"section\", \"attributes\": {}}, {\"heading\": \"Slow deal - Code SLOW10\", \"text\": \"Slow deal - Code SLOW10\", \"tag\": \"article\", \"attributes\": {}}], \"structured_text\": [\"Slow deal - Code SLOW10\", \"Slow deal - Code SLOW10\"], \"links\": [], \"malformed_nodes\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"extract_deals_tool\", \"success\": true, \"latency_ms\": 5, \"token_estimate\": 226, \"confidence\": 0.8500000000000001, \"output_summary\": \"extracted deals=2\", \"payload\": {\"tool_name\": \"extract_deals_tool\", \"merchant_id\": \"timeout-merchant\", \"merchant_name\": \"Timeout Merchant\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 64, \"confidence\": 0.8500000000000001, \"source\": null, \"warnings\": [], \"deals\": [{\"deal_id\": \"timeout-merchant-1\", \"headline\": \"Slow deal - Code SLOW10\", \"discount\": \"10\", \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Slow deal - Code SLOW10\", \"raw_text\": \"Slow deal - Code SLOW10\"}, {\"deal_id\": \"timeout-merchant-2\", \"headline\": \"Slow deal - Code SLOW10\", \"discount\": \"10\", \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Slow deal - Code SLOW10\", \"raw_text\": \"Slow deal - Code SLOW10\"}], \"detected_patterns\": [\"Slow deal - Code SLOW10\", \"Slow deal - Code SLOW10\"]}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"compare_db_tool\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 407, \"confidence\": 0.84, \"output_summary\": \"classification fresh=2 stale=0 missing=0 updated=0\", \"payload\": {\"tool_name\": \"compare_db_tool\", \"merchant_id\": \"timeout-merchant\", \"merchant_name\": \"Timeout Merchant\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 48, \"confidence\": 0.84, \"source\": null, \"warnings\": [], \"comparisons\": [{\"deal_id\": \"timeout-merchant-1\", \"headline\": \"Slow deal - Code SLOW10\", \"classification\": \"Fresh\", \"reason\": \"Extraction matches canonical mock DB state\", \"db_snapshot\": {\"deal_id\": \"timeout-1\", \"headline\": \"Slow deal\", \"discount\": null, \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": \"Demo\", \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {\"deal_id\": \"timeout-merchant-1\", \"headline\": \"Slow deal - Code SLOW10\", \"discount\": \"10\", \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Slow deal - Code SLOW10\", \"raw_text\": \"Slow deal - Code SLOW10\"}}, {\"deal_id\": \"timeout-merchant-2\", \"headline\": \"Slow deal - Code SLOW10\", \"classification\": \"Fresh\", \"reason\": \"Extraction matches canonical mock DB state\", \"db_snapshot\": {\"deal_id\": \"timeout-1\", \"headline\": \"Slow deal\", \"discount\": null, \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": \"Demo\", \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {\"deal_id\": \"timeout-merchant-2\", \"headline\": \"Slow deal - Code SLOW10\", \"discount\": \"10\", \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Slow deal - Code SLOW10\", \"raw_text\": \"Slow deal - Code SLOW10\"}}], \"fresh_count\": 2, \"stale_count\": 0, \"missing_count\": 0, \"updated_count\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}"
+      ],
+      "completed_actions": [
+        "js_render_tool",
+        "parse_html_tool",
+        "extract_deals_tool",
+        "compare_db_tool"
+      ],
+      "failed_tools": [
+        "fetch_html_tool",
+        "google_cache_tool"
+      ],
+      "retry_counts": {
+        "fetch_html_tool": 1,
+        "google_cache_tool": 1
+      },
+      "fallback_history": [],
+      "reasoning_trace": [
+        "plan::fetch_html_tool",
+        "failure[TRANSIENT]::fetch_html_tool::origin fetch exceeded timeout",
+        "observe::fetch_html_tool::False",
+        "plan::google_cache_tool",
+        "failure[PERSISTENT]::google_cache_tool::google cache had no usable snapshot",
+        "observe::google_cache_tool::False",
+        "plan::js_render_tool",
+        "observe::js_render_tool::True",
+        "plan::parse_html_tool",
+        "observe::parse_html_tool::True",
+        "plan::extract_deals_tool",
+        "observe::extract_deals_tool::True",
+        "plan::compare_db_tool",
+        "observe::compare_db_tool::True"
+      ],
+      "decisions": [
+        {
+          "decision": "RETRY",
+          "next_phase": "ACT",
+          "rationale": "transient failure on fetch_html_tool; retrying",
+          "should_replan": false,
+          "should_retry": true,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "REPLAN",
+          "next_phase": "PLAN",
+          "rationale": "persistent failure on google_cache_tool; replanning",
+          "should_replan": true,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "js_render_tool succeeded; advancing pipeline",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "continue planning with latest observations",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "extracted 2 deals; moving to comparison",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "HALT",
+          "next_phase": "HALT",
+          "rationale": "deal classification completed from compare_db_tool",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": true,
+          "fallback_tool": null
+        }
+      ],
+      "tool_history": [
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:09.084256+00:00",
+          "finished_at": "2026-05-21 10:08:09.084256+00:00",
+          "success": false,
+          "latency_ms": null,
+          "attempt": 1,
+          "error": "origin fetch exceeded timeout",
+          "input_payload": {
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/timeout-merchant",
+            "simulate_latency_ms": 2500,
+            "timeout_seconds": 0.05,
+            "force_timeout": true
+          },
+          "output_payload": null
+        },
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:09.084256+00:00",
+          "finished_at": "2026-05-21 10:08:09.084256+00:00",
+          "success": false,
+          "latency_ms": 4,
+          "attempt": 1,
+          "error": "origin fetch exceeded timeout",
+          "input_payload": {
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/timeout-merchant",
+            "simulate_latency_ms": 2500,
+            "timeout_seconds": 0.05,
+            "force_timeout": true
+          },
+          "output_payload": {
+            "tool_name": "fetch_html_tool",
+            "success": false,
+            "latency_ms": 4,
+            "token_estimate": 27,
+            "confidence": 0.0,
+            "output_summary": "fetched html length=0",
+            "payload": {
+              "error": "origin fetch exceeded timeout",
+              "details": {
+                "merchant_id": "timeout-merchant",
+                "latency_ms": 100
+              }
+            },
+            "retry_count": 0,
+            "failure_kind": "TRANSIENT",
+            "recovery_signal": null
+          }
+        },
+        {
+          "tool_name": "google_cache_tool",
+          "started_at": "2026-05-21 10:08:09.896860+00:00",
+          "finished_at": "2026-05-21 10:08:09.896860+00:00",
+          "success": false,
+          "latency_ms": null,
+          "attempt": 1,
+          "error": "google cache had no usable snapshot",
+          "input_payload": {
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "step_index": 2,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/timeout-merchant"
+          },
+          "output_payload": null
+        },
+        {
+          "tool_name": "google_cache_tool",
+          "started_at": "2026-05-21 10:08:09.896860+00:00",
+          "finished_at": "2026-05-21 10:08:09.896860+00:00",
+          "success": false,
+          "latency_ms": 127,
+          "attempt": 1,
+          "error": "google cache had no usable snapshot",
+          "input_payload": {
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "step_index": 2,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/timeout-merchant"
+          },
+          "output_payload": {
+            "tool_name": "google_cache_tool",
+            "success": false,
+            "latency_ms": 127,
+            "token_estimate": 28,
+            "confidence": 0.0,
+            "output_summary": "cache age_days=0",
+            "payload": {
+              "error": "google cache had no usable snapshot",
+              "details": {
+                "merchant_id": "timeout-merchant",
+                "cache_key": null
+              }
+            },
+            "retry_count": 0,
+            "failure_kind": "PERSISTENT",
+            "recovery_signal": "fallback_required"
+          }
+        },
+        {
+          "tool_name": "js_render_tool",
+          "started_at": "2026-05-21 10:08:10.477499+00:00",
+          "finished_at": "2026-05-21 10:08:10.477499+00:00",
+          "success": true,
+          "latency_ms": 446,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "step_index": 3,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/timeout-merchant",
+            "html": ""
+          },
+          "output_payload": {
+            "tool_name": "js_render_tool",
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "success": true,
+            "latency_ms": 443,
+            "token_estimate": 64,
+            "confidence": 0.83,
+            "source": "playwright-sim",
+            "warnings": [],
+            "rendered_html": "<html><body><section><article>Slow deal - Code SLOW10</article></section></body></html>",
+            "render_time_ms": 433,
+            "dom_nodes": 8
+          }
+        },
+        {
+          "tool_name": "parse_html_tool",
+          "started_at": "2026-05-21 10:08:10.644423+00:00",
+          "finished_at": "2026-05-21 10:08:10.644423+00:00",
+          "success": true,
+          "latency_ms": 22,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "step_index": 4,
+            "fallback_from": null,
+            "retry_count": 0,
+            "html": "<html><body><section><article>Slow deal - Code SLOW10</article></section></body></html>"
+          },
+          "output_payload": {
+            "tool_name": "parse_html_tool",
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "success": true,
+            "latency_ms": 19,
+            "token_estimate": 64,
+            "confidence": 0.9,
+            "source": null,
+            "warnings": [],
+            "title": "Timeout Merchant",
+            "meta_description": "",
+            "sections": [
+              {
+                "heading": "Slow deal - Code SLOW10",
+                "text": "Slow deal - Code SLOW10",
+                "tag": "section",
+                "attributes": {}
+              },
+              {
+                "heading": "Slow deal - Code SLOW10",
+                "text": "Slow deal - Code SLOW10",
+                "tag": "article",
+                "attributes": {}
+              }
+            ],
+            "structured_text": [
+              "Slow deal - Code SLOW10",
+              "Slow deal - Code SLOW10"
+            ],
+            "links": [],
+            "malformed_nodes": 0
+          }
+        },
+        {
+          "tool_name": "extract_deals_tool",
+          "started_at": "2026-05-21 10:08:10.767981+00:00",
+          "finished_at": "2026-05-21 10:08:10.767981+00:00",
+          "success": true,
+          "latency_ms": 5,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "step_index": 5,
+            "fallback_from": null,
+            "retry_count": 0,
+            "html": "<html><body><section><article>Slow deal - Code SLOW10</article></section></body></html>",
+            "sections": [
+              {
+                "heading": "Slow deal - Code SLOW10",
+                "text": "Slow deal - Code SLOW10",
+                "tag": "section",
+                "attributes": {}
+              },
+              {
+                "heading": "Slow deal - Code SLOW10",
+                "text": "Slow deal - Code SLOW10",
+                "tag": "article",
+                "attributes": {}
+              }
+            ],
+            "structured_text": [
+              "Slow deal - Code SLOW10",
+              "Slow deal - Code SLOW10"
+            ]
+          },
+          "output_payload": {
+            "tool_name": "extract_deals_tool",
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "success": true,
+            "latency_ms": 3,
+            "token_estimate": 64,
+            "confidence": 0.8500000000000001,
+            "source": null,
+            "warnings": [],
+            "deals": [
+              {
+                "deal_id": "timeout-merchant-1",
+                "headline": "Slow deal - Code SLOW10",
+                "discount": "10",
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Slow deal - Code SLOW10",
+                "raw_text": "Slow deal - Code SLOW10"
+              },
+              {
+                "deal_id": "timeout-merchant-2",
+                "headline": "Slow deal - Code SLOW10",
+                "discount": "10",
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Slow deal - Code SLOW10",
+                "raw_text": "Slow deal - Code SLOW10"
+              }
+            ],
+            "detected_patterns": [
+              "Slow deal - Code SLOW10",
+              "Slow deal - Code SLOW10"
+            ]
+          }
+        },
+        {
+          "tool_name": "compare_db_tool",
+          "started_at": "2026-05-21 10:08:10.902706+00:00",
+          "finished_at": "2026-05-21 10:08:10.902706+00:00",
+          "success": true,
+          "latency_ms": 3,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "step_index": 6,
+            "fallback_from": null,
+            "retry_count": 0,
+            "extracted_deals": [
+              {
+                "deal_id": "timeout-merchant-1",
+                "headline": "Slow deal - Code SLOW10",
+                "discount": "10",
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Slow deal - Code SLOW10",
+                "raw_text": "Slow deal - Code SLOW10"
+              },
+              {
+                "deal_id": "timeout-merchant-2",
+                "headline": "Slow deal - Code SLOW10",
+                "discount": "10",
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Slow deal - Code SLOW10",
+                "raw_text": "Slow deal - Code SLOW10"
+              }
+            ]
+          },
+          "output_payload": {
+            "tool_name": "compare_db_tool",
+            "merchant_id": "timeout-merchant",
+            "merchant_name": "Timeout Merchant",
+            "success": true,
+            "latency_ms": 2,
+            "token_estimate": 48,
+            "confidence": 0.84,
+            "source": null,
+            "warnings": [],
+            "comparisons": [
+              {
+                "deal_id": "timeout-merchant-1",
+                "headline": "Slow deal - Code SLOW10",
+                "classification": "Fresh",
+                "reason": "Extraction matches canonical mock DB state",
+                "db_snapshot": {
+                  "deal_id": "timeout-1",
+                  "headline": "Slow deal",
+                  "discount": null,
+                  "coupon_code": "SLOW10",
+                  "expiry": null,
+                  "conditions": "Demo",
+                  "deal_type": "coupon",
+                  "status": "Fresh"
+                },
+                "extracted_snapshot": {
+                  "deal_id": "timeout-merchant-1",
+                  "headline": "Slow deal - Code SLOW10",
+                  "discount": "10",
+                  "coupon_code": "SLOW10",
+                  "expiry": null,
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.8500000000000001,
+                  "source_section": "Slow deal - Code SLOW10",
+                  "raw_text": "Slow deal - Code SLOW10"
+                }
+              },
+              {
+                "deal_id": "timeout-merchant-2",
+                "headline": "Slow deal - Code SLOW10",
+                "classification": "Fresh",
+                "reason": "Extraction matches canonical mock DB state",
+                "db_snapshot": {
+                  "deal_id": "timeout-1",
+                  "headline": "Slow deal",
+                  "discount": null,
+                  "coupon_code": "SLOW10",
+                  "expiry": null,
+                  "conditions": "Demo",
+                  "deal_type": "coupon",
+                  "status": "Fresh"
+                },
+                "extracted_snapshot": {
+                  "deal_id": "timeout-merchant-2",
+                  "headline": "Slow deal - Code SLOW10",
+                  "discount": "10",
+                  "coupon_code": "SLOW10",
+                  "expiry": null,
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.8500000000000001,
+                  "source_section": "Slow deal - Code SLOW10",
+                  "raw_text": "Slow deal - Code SLOW10"
+                }
+              }
+            ],
+            "fresh_count": 2,
+            "stale_count": 0,
+            "missing_count": 0,
+            "updated_count": 0
+          }
+        }
+      ],
+      "tool_outputs": {
+        "fetch_html_tool": {
+          "error": "origin fetch exceeded timeout",
+          "details": {
+            "merchant_id": "timeout-merchant",
+            "latency_ms": 100
+          }
+        },
+        "google_cache_tool": {
+          "error": "google cache had no usable snapshot",
+          "details": {
+            "merchant_id": "timeout-merchant",
+            "cache_key": null
+          }
+        },
+        "js_render_tool": {
+          "tool_name": "js_render_tool",
+          "merchant_id": "timeout-merchant",
+          "merchant_name": "Timeout Merchant",
+          "success": true,
+          "latency_ms": 443,
+          "token_estimate": 64,
+          "confidence": 0.83,
+          "source": "playwright-sim",
+          "warnings": [],
+          "rendered_html": "<html><body><section><article>Slow deal - Code SLOW10</article></section></body></html>",
+          "render_time_ms": 433,
+          "dom_nodes": 8
+        },
+        "parse_html_tool": {
+          "tool_name": "parse_html_tool",
+          "merchant_id": "timeout-merchant",
+          "merchant_name": "Timeout Merchant",
+          "success": true,
+          "latency_ms": 19,
+          "token_estimate": 64,
+          "confidence": 0.9,
+          "source": null,
+          "warnings": [],
+          "title": "Timeout Merchant",
+          "meta_description": "",
+          "sections": [
+            {
+              "heading": "Slow deal - Code SLOW10",
+              "text": "Slow deal - Code SLOW10",
+              "tag": "section",
+              "attributes": {}
+            },
+            {
+              "heading": "Slow deal - Code SLOW10",
+              "text": "Slow deal - Code SLOW10",
+              "tag": "article",
+              "attributes": {}
+            }
+          ],
+          "structured_text": [
+            "Slow deal - Code SLOW10",
+            "Slow deal - Code SLOW10"
+          ],
+          "links": [],
+          "malformed_nodes": 0
+        },
+        "extract_deals_tool": {
+          "tool_name": "extract_deals_tool",
+          "merchant_id": "timeout-merchant",
+          "merchant_name": "Timeout Merchant",
+          "success": true,
+          "latency_ms": 3,
+          "token_estimate": 64,
+          "confidence": 0.8500000000000001,
+          "source": null,
+          "warnings": [],
+          "deals": [
+            {
+              "deal_id": "timeout-merchant-1",
+              "headline": "Slow deal - Code SLOW10",
+              "discount": "10",
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Slow deal - Code SLOW10",
+              "raw_text": "Slow deal - Code SLOW10"
+            },
+            {
+              "deal_id": "timeout-merchant-2",
+              "headline": "Slow deal - Code SLOW10",
+              "discount": "10",
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Slow deal - Code SLOW10",
+              "raw_text": "Slow deal - Code SLOW10"
+            }
+          ],
+          "detected_patterns": [
+            "Slow deal - Code SLOW10",
+            "Slow deal - Code SLOW10"
+          ]
+        },
+        "compare_db_tool": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "timeout-merchant",
+          "merchant_name": "Timeout Merchant",
+          "success": true,
+          "latency_ms": 2,
+          "token_estimate": 48,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "timeout-merchant-1",
+              "headline": "Slow deal - Code SLOW10",
+              "classification": "Fresh",
+              "reason": "Extraction matches canonical mock DB state",
+              "db_snapshot": {
+                "deal_id": "timeout-1",
+                "headline": "Slow deal",
+                "discount": null,
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": "Demo",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "timeout-merchant-1",
+                "headline": "Slow deal - Code SLOW10",
+                "discount": "10",
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Slow deal - Code SLOW10",
+                "raw_text": "Slow deal - Code SLOW10"
+              }
+            },
+            {
+              "deal_id": "timeout-merchant-2",
+              "headline": "Slow deal - Code SLOW10",
+              "classification": "Fresh",
+              "reason": "Extraction matches canonical mock DB state",
+              "db_snapshot": {
+                "deal_id": "timeout-1",
+                "headline": "Slow deal",
+                "discount": null,
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": "Demo",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "timeout-merchant-2",
+                "headline": "Slow deal - Code SLOW10",
+                "discount": "10",
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Slow deal - Code SLOW10",
+                "raw_text": "Slow deal - Code SLOW10"
+              }
+            }
+          ],
+          "fresh_count": 2,
+          "stale_count": 0,
+          "missing_count": 0,
+          "updated_count": 0
+        }
+      },
+      "step_history": [
+        {
+          "step_index": 1,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:09.128989+00:00",
+          "finished_at": "2026-05-21 10:08:09.128989+00:00",
+          "latency_ms": 110,
+          "token_estimate": 0,
+          "decision": "RETRY",
+          "action": {
+            "tool_name": "fetch_html_tool",
+            "arguments": {
+              "merchant_id": "timeout-merchant",
+              "merchant_name": "Timeout Merchant",
+              "step_index": 1,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/timeout-merchant",
+              "simulate_latency_ms": 2500,
+              "timeout_seconds": 0.05,
+              "force_timeout": true
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 3,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "fetch_html_tool structured output"
+          },
+          "note": "transient failure on fetch_html_tool; retrying"
+        },
+        {
+          "step_index": 2,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:09.949304+00:00",
+          "finished_at": "2026-05-21 10:08:09.949304+00:00",
+          "latency_ms": 225,
+          "token_estimate": 0,
+          "decision": "REPLAN",
+          "action": {
+            "tool_name": "google_cache_tool",
+            "arguments": {
+              "merchant_id": "timeout-merchant",
+              "merchant_name": "Timeout Merchant",
+              "step_index": 2,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/timeout-merchant"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "google_cache_tool structured output"
+          },
+          "note": "persistent failure on google_cache_tool; replanning"
+        },
+        {
+          "step_index": 3,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:10.540809+00:00",
+          "finished_at": "2026-05-21 10:08:10.540809+00:00",
+          "latency_ms": 566,
+          "token_estimate": 64,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "js_render_tool",
+            "arguments": {
+              "merchant_id": "timeout-merchant",
+              "merchant_name": "Timeout Merchant",
+              "step_index": 3,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/timeout-merchant",
+              "html": ""
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 3,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "js_render_tool structured output"
+          },
+          "note": "js_render_tool succeeded; advancing pipeline"
+        },
+        {
+          "step_index": 4,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:10.691450+00:00",
+          "finished_at": "2026-05-21 10:08:10.691450+00:00",
+          "latency_ms": 118,
+          "token_estimate": 128,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "parse_html_tool",
+            "arguments": {
+              "merchant_id": "timeout-merchant",
+              "merchant_name": "Timeout Merchant",
+              "step_index": 4,
+              "fallback_from": null,
+              "retry_count": 0,
+              "html": "<html><body><section><article>Slow deal - Code SLOW10</article></section></body></html>"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "parse_html_tool structured output"
+          },
+          "note": "continue planning with latest observations"
+        },
+        {
+          "step_index": 5,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:10.832867+00:00",
+          "finished_at": "2026-05-21 10:08:10.832867+00:00",
+          "latency_ms": 116,
+          "token_estimate": 192,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "extract_deals_tool",
+            "arguments": {
+              "merchant_id": "timeout-merchant",
+              "merchant_name": "Timeout Merchant",
+              "step_index": 5,
+              "fallback_from": null,
+              "retry_count": 0,
+              "html": "<html><body><section><article>Slow deal - Code SLOW10</article></section></body></html>",
+              "sections": [
+                {
+                  "heading": "Slow deal - Code SLOW10",
+                  "text": "Slow deal - Code SLOW10",
+                  "tag": "section",
+                  "attributes": {}
+                },
+                {
+                  "heading": "Slow deal - Code SLOW10",
+                  "text": "Slow deal - Code SLOW10",
+                  "tag": "article",
+                  "attributes": {}
+                }
+              ],
+              "structured_text": [
+                "Slow deal - Code SLOW10",
+                "Slow deal - Code SLOW10"
+              ]
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "extract_deals_tool structured output"
+          },
+          "note": "extracted 2 deals; moving to comparison"
+        },
+        {
+          "step_index": 6,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:10.952087+00:00",
+          "finished_at": "2026-05-21 10:08:10.952087+00:00",
+          "latency_ms": 97,
+          "token_estimate": 240,
+          "decision": "HALT",
+          "action": {
+            "tool_name": "compare_db_tool",
+            "arguments": {
+              "merchant_id": "timeout-merchant",
+              "merchant_name": "Timeout Merchant",
+              "step_index": 6,
+              "fallback_from": null,
+              "retry_count": 0,
+              "extracted_deals": [
+                {
+                  "deal_id": "timeout-merchant-1",
+                  "headline": "Slow deal - Code SLOW10",
+                  "discount": "10",
+                  "coupon_code": "SLOW10",
+                  "expiry": null,
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.8500000000000001,
+                  "source_section": "Slow deal - Code SLOW10",
+                  "raw_text": "Slow deal - Code SLOW10"
+                },
+                {
+                  "deal_id": "timeout-merchant-2",
+                  "headline": "Slow deal - Code SLOW10",
+                  "discount": "10",
+                  "coupon_code": "SLOW10",
+                  "expiry": null,
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.8500000000000001,
+                  "source_section": "Slow deal - Code SLOW10",
+                  "raw_text": "Slow deal - Code SLOW10"
+                }
+              ]
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "compare_db_tool structured output"
+          },
+          "note": "deal classification completed from compare_db_tool"
+        }
+      ],
+      "failure_count": 2,
+      "budget_usage": {
+        "token_estimate": 240,
+        "tool_calls": 6,
+        "failures": 2,
+        "iterations": 6,
+        "runtime_seconds": 2.037078599969391
+      },
+      "started_at": "2026-05-21 10:08:08.997226+00:00",
+      "last_updated_at": "2026-05-21 10:08:11.034249+00:00",
+      "budget": {
+        "max_tokens": 25000,
+        "max_tool_calls": 25,
+        "max_runtime_seconds": 180.0,
+        "max_failures": 5,
+        "max_iterations": 50
+      },
+      "finished": true,
+      "halted": true,
+      "halt_reason": "deal classification completed from compare_db_tool",
+      "final_summary": {
+        "merchant_id": "timeout-merchant",
+        "merchant_name": "Timeout Merchant",
+        "halted": true,
+        "halt_reason": "deal classification completed from compare_db_tool",
+        "completed_actions": [
+          "js_render_tool",
+          "parse_html_tool",
+          "extract_deals_tool",
+          "compare_db_tool"
+        ],
+        "failed_tools": [
+          "fetch_html_tool",
+          "google_cache_tool"
+        ],
+        "retry_counts": {
+          "fetch_html_tool": 1,
+          "google_cache_tool": 1
+        },
+        "fallback_history": [],
+        "confidence_scores": {
+          "fetch_html_tool": 0.0,
+          "google_cache_tool": 0.0,
+          "js_render_tool": 0.83,
+          "parse_html_tool": 0.9,
+          "extract_deals_tool": 0.8500000000000001,
+          "compare_db_tool": 0.84
+        },
+        "extracted_deals": [
+          {
+            "deal_id": "timeout-merchant-1",
+            "headline": "Slow deal - Code SLOW10",
+            "discount": "10",
+            "coupon_code": "SLOW10",
+            "expiry": null,
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.8500000000000001,
+            "source_section": "Slow deal - Code SLOW10",
+            "raw_text": "Slow deal - Code SLOW10"
+          },
+          {
+            "deal_id": "timeout-merchant-2",
+            "headline": "Slow deal - Code SLOW10",
+            "discount": "10",
+            "coupon_code": "SLOW10",
+            "expiry": null,
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.8500000000000001,
+            "source_section": "Slow deal - Code SLOW10",
+            "raw_text": "Slow deal - Code SLOW10"
+          }
+        ],
+        "merchant_classifications": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "timeout-merchant",
+          "merchant_name": "Timeout Merchant",
+          "success": true,
+          "latency_ms": 2,
+          "token_estimate": 48,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "timeout-merchant-1",
+              "headline": "Slow deal - Code SLOW10",
+              "classification": "Fresh",
+              "reason": "Extraction matches canonical mock DB state",
+              "db_snapshot": {
+                "deal_id": "timeout-1",
+                "headline": "Slow deal",
+                "discount": null,
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": "Demo",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "timeout-merchant-1",
+                "headline": "Slow deal - Code SLOW10",
+                "discount": "10",
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Slow deal - Code SLOW10",
+                "raw_text": "Slow deal - Code SLOW10"
+              }
+            },
+            {
+              "deal_id": "timeout-merchant-2",
+              "headline": "Slow deal - Code SLOW10",
+              "classification": "Fresh",
+              "reason": "Extraction matches canonical mock DB state",
+              "db_snapshot": {
+                "deal_id": "timeout-1",
+                "headline": "Slow deal",
+                "discount": null,
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": "Demo",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "timeout-merchant-2",
+                "headline": "Slow deal - Code SLOW10",
+                "discount": "10",
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Slow deal - Code SLOW10",
+                "raw_text": "Slow deal - Code SLOW10"
+              }
+            }
+          ],
+          "fresh_count": 2,
+          "stale_count": 0,
+          "missing_count": 0,
+          "updated_count": 0
+        },
+        "merchant_results": [
+          {
+            "deal_id": "timeout-merchant-1",
+            "headline": "Slow deal - Code SLOW10",
+            "classification": "Fresh",
+            "reason": "Extraction matches canonical mock DB state",
+            "db_snapshot": {
+              "deal_id": "timeout-1",
+              "headline": "Slow deal",
+              "discount": null,
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": "Demo",
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {
+              "deal_id": "timeout-merchant-1",
+              "headline": "Slow deal - Code SLOW10",
+              "discount": "10",
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Slow deal - Code SLOW10",
+              "raw_text": "Slow deal - Code SLOW10"
+            }
+          },
+          {
+            "deal_id": "timeout-merchant-2",
+            "headline": "Slow deal - Code SLOW10",
+            "classification": "Fresh",
+            "reason": "Extraction matches canonical mock DB state",
+            "db_snapshot": {
+              "deal_id": "timeout-1",
+              "headline": "Slow deal",
+              "discount": null,
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": "Demo",
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {
+              "deal_id": "timeout-merchant-2",
+              "headline": "Slow deal - Code SLOW10",
+              "discount": "10",
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Slow deal - Code SLOW10",
+              "raw_text": "Slow deal - Code SLOW10"
+            }
+          }
+        ],
+        "tool_calls": 8,
+        "failures": 2
+      },
+      "current_merchant": "Timeout Merchant",
+      "partial_report": {
+        "merchant_id": "timeout-merchant",
+        "merchant_name": "Timeout Merchant",
+        "reason": "deal classification completed from compare_db_tool",
+        "completed_actions": [
+          "js_render_tool",
+          "parse_html_tool",
+          "extract_deals_tool",
+          "compare_db_tool"
+        ],
+        "failed_tools": [
+          "fetch_html_tool",
+          "google_cache_tool"
+        ],
+        "observations": [
+          "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 4, \"token_estimate\": 27, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"origin fetch exceeded timeout\", \"details\": {\"merchant_id\": \"timeout-merchant\", \"latency_ms\": 100}}, \"retry_count\": 0, \"failure_kind\": \"TRANSIENT\", \"recovery_signal\": null}",
+          "{\"tool_name\": \"google_cache_tool\", \"success\": false, \"latency_ms\": 127, \"token_estimate\": 28, \"confidence\": 0.0, \"output_summary\": \"cache age_days=0\", \"payload\": {\"error\": \"google cache had no usable snapshot\", \"details\": {\"merchant_id\": \"timeout-merchant\", \"cache_key\": null}}, \"retry_count\": 0, \"failure_kind\": \"PERSISTENT\", \"recovery_signal\": \"fallback_required\"}",
+          "{\"tool_name\": \"js_render_tool\", \"success\": true, \"latency_ms\": 446, \"token_estimate\": 93, \"confidence\": 0.83, \"output_summary\": \"rendered nodes=8\", \"payload\": {\"tool_name\": \"js_render_tool\", \"merchant_id\": \"timeout-merchant\", \"merchant_name\": \"Timeout Merchant\", \"success\": true, \"latency_ms\": 443, \"token_estimate\": 64, \"confidence\": 0.83, \"source\": \"playwright-sim\", \"warnings\": [], \"rendered_html\": \"<html><body><section><article>Slow deal - Code SLOW10</article></section></body></html>\", \"render_time_ms\": 433, \"dom_nodes\": 8}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"parse_html_tool\", \"success\": true, \"latency_ms\": 22, \"token_estimate\": 152, \"confidence\": 0.9, \"output_summary\": \"parsed sections=2 malformed=0\", \"payload\": {\"tool_name\": \"parse_html_tool\", \"merchant_id\": \"timeout-merchant\", \"merchant_name\": \"Timeout Merchant\", \"success\": true, \"latency_ms\": 19, \"token_estimate\": 64, \"confidence\": 0.9, \"source\": null, \"warnings\": [], \"title\": \"Timeout Merchant\", \"meta_description\": \"\", \"sections\": [{\"heading\": \"Slow deal - Code SLOW10\", \"text\": \"Slow deal - Code SLOW10\", \"tag\": \"section\", \"attributes\": {}}, {\"heading\": \"Slow deal - Code SLOW10\", \"text\": \"Slow deal - Code SLOW10\", \"tag\": \"article\", \"attributes\": {}}], \"structured_text\": [\"Slow deal - Code SLOW10\", \"Slow deal - Code SLOW10\"], \"links\": [], \"malformed_nodes\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"extract_deals_tool\", \"success\": true, \"latency_ms\": 5, \"token_estimate\": 226, \"confidence\": 0.8500000000000001, \"output_summary\": \"extracted deals=2\", \"payload\": {\"tool_name\": \"extract_deals_tool\", \"merchant_id\": \"timeout-merchant\", \"merchant_name\": \"Timeout Merchant\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 64, \"confidence\": 0.8500000000000001, \"source\": null, \"warnings\": [], \"deals\": [{\"deal_id\": \"timeout-merchant-1\", \"headline\": \"Slow deal - Code SLOW10\", \"discount\": \"10\", \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Slow deal - Code SLOW10\", \"raw_text\": \"Slow deal - Code SLOW10\"}, {\"deal_id\": \"timeout-merchant-2\", \"headline\": \"Slow deal - Code SLOW10\", \"discount\": \"10\", \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Slow deal - Code SLOW10\", \"raw_text\": \"Slow deal - Code SLOW10\"}], \"detected_patterns\": [\"Slow deal - Code SLOW10\", \"Slow deal - Code SLOW10\"]}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"compare_db_tool\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 407, \"confidence\": 0.84, \"output_summary\": \"classification fresh=2 stale=0 missing=0 updated=0\", \"payload\": {\"tool_name\": \"compare_db_tool\", \"merchant_id\": \"timeout-merchant\", \"merchant_name\": \"Timeout Merchant\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 48, \"confidence\": 0.84, \"source\": null, \"warnings\": [], \"comparisons\": [{\"deal_id\": \"timeout-merchant-1\", \"headline\": \"Slow deal - Code SLOW10\", \"classification\": \"Fresh\", \"reason\": \"Extraction matches canonical mock DB state\", \"db_snapshot\": {\"deal_id\": \"timeout-1\", \"headline\": \"Slow deal\", \"discount\": null, \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": \"Demo\", \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {\"deal_id\": \"timeout-merchant-1\", \"headline\": \"Slow deal - Code SLOW10\", \"discount\": \"10\", \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Slow deal - Code SLOW10\", \"raw_text\": \"Slow deal - Code SLOW10\"}}, {\"deal_id\": \"timeout-merchant-2\", \"headline\": \"Slow deal - Code SLOW10\", \"classification\": \"Fresh\", \"reason\": \"Extraction matches canonical mock DB state\", \"db_snapshot\": {\"deal_id\": \"timeout-1\", \"headline\": \"Slow deal\", \"discount\": null, \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": \"Demo\", \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {\"deal_id\": \"timeout-merchant-2\", \"headline\": \"Slow deal - Code SLOW10\", \"discount\": \"10\", \"coupon_code\": \"SLOW10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Slow deal - Code SLOW10\", \"raw_text\": \"Slow deal - Code SLOW10\"}}], \"fresh_count\": 2, \"stale_count\": 0, \"missing_count\": 0, \"updated_count\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}"
+        ],
+        "failure_count": 2,
+        "tool_calls": 8
+      },
+      "extracted_deals": [
+        {
+          "deal_id": "timeout-merchant-1",
+          "headline": "Slow deal - Code SLOW10",
+          "discount": "10",
+          "coupon_code": "SLOW10",
+          "expiry": null,
+          "conditions": null,
+          "deal_type": "coupon",
+          "confidence": 0.8500000000000001,
+          "source_section": "Slow deal - Code SLOW10",
+          "raw_text": "Slow deal - Code SLOW10"
+        },
+        {
+          "deal_id": "timeout-merchant-2",
+          "headline": "Slow deal - Code SLOW10",
+          "discount": "10",
+          "coupon_code": "SLOW10",
+          "expiry": null,
+          "conditions": null,
+          "deal_type": "coupon",
+          "confidence": 0.8500000000000001,
+          "source_section": "Slow deal - Code SLOW10",
+          "raw_text": "Slow deal - Code SLOW10"
+        }
+      ],
+      "merchant_classifications": {
+        "tool_name": "compare_db_tool",
+        "merchant_id": "timeout-merchant",
+        "merchant_name": "Timeout Merchant",
+        "success": true,
+        "latency_ms": 2,
+        "token_estimate": 48,
+        "confidence": 0.84,
+        "source": null,
+        "warnings": [],
+        "comparisons": [
+          {
+            "deal_id": "timeout-merchant-1",
+            "headline": "Slow deal - Code SLOW10",
+            "classification": "Fresh",
+            "reason": "Extraction matches canonical mock DB state",
+            "db_snapshot": {
+              "deal_id": "timeout-1",
+              "headline": "Slow deal",
+              "discount": null,
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": "Demo",
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {
+              "deal_id": "timeout-merchant-1",
+              "headline": "Slow deal - Code SLOW10",
+              "discount": "10",
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Slow deal - Code SLOW10",
+              "raw_text": "Slow deal - Code SLOW10"
+            }
+          },
+          {
+            "deal_id": "timeout-merchant-2",
+            "headline": "Slow deal - Code SLOW10",
+            "classification": "Fresh",
+            "reason": "Extraction matches canonical mock DB state",
+            "db_snapshot": {
+              "deal_id": "timeout-1",
+              "headline": "Slow deal",
+              "discount": null,
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": "Demo",
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {
+              "deal_id": "timeout-merchant-2",
+              "headline": "Slow deal - Code SLOW10",
+              "discount": "10",
+              "coupon_code": "SLOW10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Slow deal - Code SLOW10",
+              "raw_text": "Slow deal - Code SLOW10"
+            }
+          }
+        ],
+        "fresh_count": 2,
+        "stale_count": 0,
+        "missing_count": 0,
+        "updated_count": 0
+      },
+      "merchant_results": [
+        {
+          "deal_id": "timeout-merchant-1",
+          "headline": "Slow deal - Code SLOW10",
+          "classification": "Fresh",
+          "reason": "Extraction matches canonical mock DB state",
+          "db_snapshot": {
+            "deal_id": "timeout-1",
+            "headline": "Slow deal",
+            "discount": null,
+            "coupon_code": "SLOW10",
+            "expiry": null,
+            "conditions": "Demo",
+            "deal_type": "coupon",
+            "status": "Fresh"
+          },
+          "extracted_snapshot": {
+            "deal_id": "timeout-merchant-1",
+            "headline": "Slow deal - Code SLOW10",
+            "discount": "10",
+            "coupon_code": "SLOW10",
+            "expiry": null,
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.8500000000000001,
+            "source_section": "Slow deal - Code SLOW10",
+            "raw_text": "Slow deal - Code SLOW10"
+          }
+        },
+        {
+          "deal_id": "timeout-merchant-2",
+          "headline": "Slow deal - Code SLOW10",
+          "classification": "Fresh",
+          "reason": "Extraction matches canonical mock DB state",
+          "db_snapshot": {
+            "deal_id": "timeout-1",
+            "headline": "Slow deal",
+            "discount": null,
+            "coupon_code": "SLOW10",
+            "expiry": null,
+            "conditions": "Demo",
+            "deal_type": "coupon",
+            "status": "Fresh"
+          },
+          "extracted_snapshot": {
+            "deal_id": "timeout-merchant-2",
+            "headline": "Slow deal - Code SLOW10",
+            "discount": "10",
+            "coupon_code": "SLOW10",
+            "expiry": null,
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.8500000000000001,
+            "source_section": "Slow deal - Code SLOW10",
+            "raw_text": "Slow deal - Code SLOW10"
+          }
+        }
+      ],
+      "confidence_scores": {
+        "fetch_html_tool": 0.0,
+        "google_cache_tool": 0.0,
+        "js_render_tool": 0.83,
+        "parse_html_tool": 0.9,
+        "extract_deals_tool": 0.8500000000000001,
+        "compare_db_tool": 0.84
+      },
+      "current_observation": {
+        "tool_name": "compare_db_tool",
+        "success": true,
+        "latency_ms": 3,
+        "token_estimate": 407,
+        "confidence": 0.84,
+        "output_summary": "classification fresh=2 stale=0 missing=0 updated=0",
+        "payload": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "timeout-merchant",
+          "merchant_name": "Timeout Merchant",
+          "success": true,
+          "latency_ms": 2,
+          "token_estimate": 48,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "timeout-merchant-1",
+              "headline": "Slow deal - Code SLOW10",
+              "classification": "Fresh",
+              "reason": "Extraction matches canonical mock DB state",
+              "db_snapshot": {
+                "deal_id": "timeout-1",
+                "headline": "Slow deal",
+                "discount": null,
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": "Demo",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "timeout-merchant-1",
+                "headline": "Slow deal - Code SLOW10",
+                "discount": "10",
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Slow deal - Code SLOW10",
+                "raw_text": "Slow deal - Code SLOW10"
+              }
+            },
+            {
+              "deal_id": "timeout-merchant-2",
+              "headline": "Slow deal - Code SLOW10",
+              "classification": "Fresh",
+              "reason": "Extraction matches canonical mock DB state",
+              "db_snapshot": {
+                "deal_id": "timeout-1",
+                "headline": "Slow deal",
+                "discount": null,
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": "Demo",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "timeout-merchant-2",
+                "headline": "Slow deal - Code SLOW10",
+                "discount": "10",
+                "coupon_code": "SLOW10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Slow deal - Code SLOW10",
+                "raw_text": "Slow deal - Code SLOW10"
+              }
+            }
+          ],
+          "fresh_count": 2,
+          "stale_count": 0,
+          "missing_count": 0,
+          "updated_count": 0
+        },
+        "retry_count": 0,
+        "failure_kind": null,
+        "recovery_signal": null
+      }
+    }
+  ]
+}

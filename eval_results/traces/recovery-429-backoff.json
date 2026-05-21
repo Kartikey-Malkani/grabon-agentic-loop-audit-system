@@ -1,0 +1,1030 @@
+{
+  "scenario_id": "recovery-429-backoff",
+  "category": "failure_recovery",
+  "description": "429 retry and backoff handling on a seeded rate-limit scenario.",
+  "seed": 17,
+  "merchants": [
+    [
+      "rate-limit-merchant",
+      "Rate Limit Merchant"
+    ]
+  ],
+  "notes": "",
+  "states": [
+    {
+      "run_id": "d792c0ad-c533-4702-9c18-c4e62a48b17f",
+      "merchant_id": "rate-limit-merchant",
+      "merchant_name": "Rate Limit Merchant",
+      "current_phase": "HALT",
+      "current_action": {
+        "tool_name": "compare_db_tool",
+        "arguments": {
+          "merchant_id": "rate-limit-merchant",
+          "merchant_name": "Rate Limit Merchant",
+          "step_index": 5,
+          "fallback_from": null,
+          "retry_count": 0,
+          "extracted_deals": [
+            {
+              "deal_id": "rate-limit-merchant-1",
+              "headline": "Limited deal - code LIMIT10",
+              "discount": "10",
+              "coupon_code": "LIMIT10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Limited deal - code LIMIT10",
+              "raw_text": "Limited deal - code LIMIT10"
+            }
+          ]
+        },
+        "timeout_seconds": 30.0,
+        "retry_policy": {
+          "max_attempts": 2,
+          "initial_backoff_seconds": 0.5,
+          "max_backoff_seconds": 8.0,
+          "jitter_ratio": 0.2,
+          "retry_on": [
+            "TRANSIENT"
+          ]
+        },
+        "expected_output": "compare_db_tool structured output"
+      },
+      "objective": "Audit merchant deal pages and classify deal state",
+      "plan": [
+        "fetch_html_tool",
+        "google_cache_tool",
+        "parse_html_tool",
+        "extract_deals_tool",
+        "compare_db_tool"
+      ],
+      "observations": [
+        "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 264, \"token_estimate\": 39, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"origin fetch rate limited\", \"details\": {\"status_code\": 429, \"merchant_id\": \"rate-limit-merchant\", \"url\": \"https://example.com/rate-limit-merchant\"}}, \"retry_count\": 0, \"failure_kind\": \"TRANSIENT\", \"recovery_signal\": null}",
+        "{\"tool_name\": \"google_cache_tool\", \"success\": true, \"latency_ms\": 104, \"token_estimate\": 98, \"confidence\": 0.76, \"output_summary\": \"cache age_days=3\", \"payload\": {\"tool_name\": \"google_cache_tool\", \"merchant_id\": \"rate-limit-merchant\", \"merchant_name\": \"Rate Limit Merchant\", \"success\": true, \"latency_ms\": 101, \"token_estimate\": 32, \"confidence\": 0.76, \"source\": \"google-cache\", \"warnings\": [], \"cached_html\": \"<html><body><div class='cache'>Limited deal - code LIMIT10</div></body></html>\", \"cache_key\": \"cache:rate-limit-merchant\", \"cache_age_days\": 3}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"parse_html_tool\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 122, \"confidence\": 0.9, \"output_summary\": \"parsed sections=1 malformed=0\", \"payload\": {\"tool_name\": \"parse_html_tool\", \"merchant_id\": \"rate-limit-merchant\", \"merchant_name\": \"Rate Limit Merchant\", \"success\": true, \"latency_ms\": 1, \"token_estimate\": 64, \"confidence\": 0.9, \"source\": null, \"warnings\": [], \"title\": \"Rate Limit Merchant\", \"meta_description\": \"\", \"sections\": [{\"heading\": \"Limited deal - code LIMIT10\", \"text\": \"Limited deal - code LIMIT10\", \"tag\": \"div\", \"attributes\": {}}], \"structured_text\": [\"Limited deal - code LIMIT10\"], \"links\": [], \"malformed_nodes\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"extract_deals_tool\", \"success\": true, \"latency_ms\": 4, \"token_estimate\": 152, \"confidence\": 0.8500000000000001, \"output_summary\": \"extracted deals=1\", \"payload\": {\"tool_name\": \"extract_deals_tool\", \"merchant_id\": \"rate-limit-merchant\", \"merchant_name\": \"Rate Limit Merchant\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 64, \"confidence\": 0.8500000000000001, \"source\": null, \"warnings\": [], \"deals\": [{\"deal_id\": \"rate-limit-merchant-1\", \"headline\": \"Limited deal - code LIMIT10\", \"discount\": \"10\", \"coupon_code\": \"LIMIT10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Limited deal - code LIMIT10\", \"raw_text\": \"Limited deal - code LIMIT10\"}], \"detected_patterns\": [\"Limited deal - code LIMIT10\"]}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"compare_db_tool\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 250, \"confidence\": 0.84, \"output_summary\": \"classification fresh=1 stale=0 missing=0 updated=0\", \"payload\": {\"tool_name\": \"compare_db_tool\", \"merchant_id\": \"rate-limit-merchant\", \"merchant_name\": \"Rate Limit Merchant\", \"success\": true, \"latency_ms\": 1, \"token_estimate\": 48, \"confidence\": 0.84, \"source\": null, \"warnings\": [], \"comparisons\": [{\"deal_id\": \"rate-limit-merchant-1\", \"headline\": \"Limited deal - code LIMIT10\", \"classification\": \"Fresh\", \"reason\": \"Extraction matches canonical mock DB state\", \"db_snapshot\": {\"deal_id\": \"rate-limit-1\", \"headline\": \"Limited deal\", \"discount\": null, \"coupon_code\": \"LIMIT10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {\"deal_id\": \"rate-limit-merchant-1\", \"headline\": \"Limited deal - code LIMIT10\", \"discount\": \"10\", \"coupon_code\": \"LIMIT10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Limited deal - code LIMIT10\", \"raw_text\": \"Limited deal - code LIMIT10\"}}], \"fresh_count\": 1, \"stale_count\": 0, \"missing_count\": 0, \"updated_count\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}"
+      ],
+      "completed_actions": [
+        "google_cache_tool",
+        "parse_html_tool",
+        "extract_deals_tool",
+        "compare_db_tool"
+      ],
+      "failed_tools": [
+        "fetch_html_tool"
+      ],
+      "retry_counts": {
+        "fetch_html_tool": 1
+      },
+      "fallback_history": [],
+      "reasoning_trace": [
+        "plan::fetch_html_tool",
+        "failure[TRANSIENT]::fetch_html_tool::origin fetch rate limited",
+        "observe::fetch_html_tool::False",
+        "plan::google_cache_tool",
+        "observe::google_cache_tool::True",
+        "plan::parse_html_tool",
+        "observe::parse_html_tool::True",
+        "plan::extract_deals_tool",
+        "observe::extract_deals_tool::True",
+        "plan::compare_db_tool",
+        "observe::compare_db_tool::True"
+      ],
+      "decisions": [
+        {
+          "decision": "RETRY",
+          "next_phase": "ACT",
+          "rationale": "transient failure on fetch_html_tool; retrying",
+          "should_replan": false,
+          "should_retry": true,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "google_cache_tool succeeded; advancing pipeline",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "continue planning with latest observations",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "extracted 1 deals; moving to comparison",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "HALT",
+          "next_phase": "HALT",
+          "rationale": "deal classification completed from compare_db_tool",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": true,
+          "fallback_tool": null
+        }
+      ],
+      "tool_history": [
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:11.366602+00:00",
+          "finished_at": "2026-05-21 10:08:11.366602+00:00",
+          "success": false,
+          "latency_ms": null,
+          "attempt": 1,
+          "error": "origin fetch rate limited",
+          "input_payload": {
+            "merchant_id": "rate-limit-merchant",
+            "merchant_name": "Rate Limit Merchant",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/rate-limit-merchant",
+            "force_rate_limit": true
+          },
+          "output_payload": null
+        },
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:11.366602+00:00",
+          "finished_at": "2026-05-21 10:08:11.366602+00:00",
+          "success": false,
+          "latency_ms": 264,
+          "attempt": 1,
+          "error": "origin fetch rate limited",
+          "input_payload": {
+            "merchant_id": "rate-limit-merchant",
+            "merchant_name": "Rate Limit Merchant",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/rate-limit-merchant",
+            "force_rate_limit": true
+          },
+          "output_payload": {
+            "tool_name": "fetch_html_tool",
+            "success": false,
+            "latency_ms": 264,
+            "token_estimate": 39,
+            "confidence": 0.0,
+            "output_summary": "fetched html length=0",
+            "payload": {
+              "error": "origin fetch rate limited",
+              "details": {
+                "status_code": 429,
+                "merchant_id": "rate-limit-merchant",
+                "url": "https://example.com/rate-limit-merchant"
+              }
+            },
+            "retry_count": 0,
+            "failure_kind": "TRANSIENT",
+            "recovery_signal": null
+          }
+        },
+        {
+          "tool_name": "google_cache_tool",
+          "started_at": "2026-05-21 10:08:12.168402+00:00",
+          "finished_at": "2026-05-21 10:08:12.168402+00:00",
+          "success": true,
+          "latency_ms": 104,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "rate-limit-merchant",
+            "merchant_name": "Rate Limit Merchant",
+            "step_index": 2,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/rate-limit-merchant"
+          },
+          "output_payload": {
+            "tool_name": "google_cache_tool",
+            "merchant_id": "rate-limit-merchant",
+            "merchant_name": "Rate Limit Merchant",
+            "success": true,
+            "latency_ms": 101,
+            "token_estimate": 32,
+            "confidence": 0.76,
+            "source": "google-cache",
+            "warnings": [],
+            "cached_html": "<html><body><div class='cache'>Limited deal - code LIMIT10</div></body></html>",
+            "cache_key": "cache:rate-limit-merchant",
+            "cache_age_days": 3
+          }
+        },
+        {
+          "tool_name": "parse_html_tool",
+          "started_at": "2026-05-21 10:08:12.309729+00:00",
+          "finished_at": "2026-05-21 10:08:12.309729+00:00",
+          "success": true,
+          "latency_ms": 2,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "rate-limit-merchant",
+            "merchant_name": "Rate Limit Merchant",
+            "step_index": 3,
+            "fallback_from": null,
+            "retry_count": 0,
+            "html": "<html><body><div class='cache'>Limited deal - code LIMIT10</div></body></html>"
+          },
+          "output_payload": {
+            "tool_name": "parse_html_tool",
+            "merchant_id": "rate-limit-merchant",
+            "merchant_name": "Rate Limit Merchant",
+            "success": true,
+            "latency_ms": 1,
+            "token_estimate": 64,
+            "confidence": 0.9,
+            "source": null,
+            "warnings": [],
+            "title": "Rate Limit Merchant",
+            "meta_description": "",
+            "sections": [
+              {
+                "heading": "Limited deal - code LIMIT10",
+                "text": "Limited deal - code LIMIT10",
+                "tag": "div",
+                "attributes": {}
+              }
+            ],
+            "structured_text": [
+              "Limited deal - code LIMIT10"
+            ],
+            "links": [],
+            "malformed_nodes": 0
+          }
+        },
+        {
+          "tool_name": "extract_deals_tool",
+          "started_at": "2026-05-21 10:08:12.448591+00:00",
+          "finished_at": "2026-05-21 10:08:12.448591+00:00",
+          "success": true,
+          "latency_ms": 4,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "rate-limit-merchant",
+            "merchant_name": "Rate Limit Merchant",
+            "step_index": 4,
+            "fallback_from": null,
+            "retry_count": 0,
+            "html": "<html><body><div class='cache'>Limited deal - code LIMIT10</div></body></html>",
+            "sections": [
+              {
+                "heading": "Limited deal - code LIMIT10",
+                "text": "Limited deal - code LIMIT10",
+                "tag": "div",
+                "attributes": {}
+              }
+            ],
+            "structured_text": [
+              "Limited deal - code LIMIT10"
+            ]
+          },
+          "output_payload": {
+            "tool_name": "extract_deals_tool",
+            "merchant_id": "rate-limit-merchant",
+            "merchant_name": "Rate Limit Merchant",
+            "success": true,
+            "latency_ms": 2,
+            "token_estimate": 64,
+            "confidence": 0.8500000000000001,
+            "source": null,
+            "warnings": [],
+            "deals": [
+              {
+                "deal_id": "rate-limit-merchant-1",
+                "headline": "Limited deal - code LIMIT10",
+                "discount": "10",
+                "coupon_code": "LIMIT10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Limited deal - code LIMIT10",
+                "raw_text": "Limited deal - code LIMIT10"
+              }
+            ],
+            "detected_patterns": [
+              "Limited deal - code LIMIT10"
+            ]
+          }
+        },
+        {
+          "tool_name": "compare_db_tool",
+          "started_at": "2026-05-21 10:08:12.597881+00:00",
+          "finished_at": "2026-05-21 10:08:12.597881+00:00",
+          "success": true,
+          "latency_ms": 3,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "rate-limit-merchant",
+            "merchant_name": "Rate Limit Merchant",
+            "step_index": 5,
+            "fallback_from": null,
+            "retry_count": 0,
+            "extracted_deals": [
+              {
+                "deal_id": "rate-limit-merchant-1",
+                "headline": "Limited deal - code LIMIT10",
+                "discount": "10",
+                "coupon_code": "LIMIT10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Limited deal - code LIMIT10",
+                "raw_text": "Limited deal - code LIMIT10"
+              }
+            ]
+          },
+          "output_payload": {
+            "tool_name": "compare_db_tool",
+            "merchant_id": "rate-limit-merchant",
+            "merchant_name": "Rate Limit Merchant",
+            "success": true,
+            "latency_ms": 1,
+            "token_estimate": 48,
+            "confidence": 0.84,
+            "source": null,
+            "warnings": [],
+            "comparisons": [
+              {
+                "deal_id": "rate-limit-merchant-1",
+                "headline": "Limited deal - code LIMIT10",
+                "classification": "Fresh",
+                "reason": "Extraction matches canonical mock DB state",
+                "db_snapshot": {
+                  "deal_id": "rate-limit-1",
+                  "headline": "Limited deal",
+                  "discount": null,
+                  "coupon_code": "LIMIT10",
+                  "expiry": null,
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "status": "Fresh"
+                },
+                "extracted_snapshot": {
+                  "deal_id": "rate-limit-merchant-1",
+                  "headline": "Limited deal - code LIMIT10",
+                  "discount": "10",
+                  "coupon_code": "LIMIT10",
+                  "expiry": null,
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.8500000000000001,
+                  "source_section": "Limited deal - code LIMIT10",
+                  "raw_text": "Limited deal - code LIMIT10"
+                }
+              }
+            ],
+            "fresh_count": 1,
+            "stale_count": 0,
+            "missing_count": 0,
+            "updated_count": 0
+          }
+        }
+      ],
+      "tool_outputs": {
+        "fetch_html_tool": {
+          "error": "origin fetch rate limited",
+          "details": {
+            "status_code": 429,
+            "merchant_id": "rate-limit-merchant",
+            "url": "https://example.com/rate-limit-merchant"
+          }
+        },
+        "google_cache_tool": {
+          "tool_name": "google_cache_tool",
+          "merchant_id": "rate-limit-merchant",
+          "merchant_name": "Rate Limit Merchant",
+          "success": true,
+          "latency_ms": 101,
+          "token_estimate": 32,
+          "confidence": 0.76,
+          "source": "google-cache",
+          "warnings": [],
+          "cached_html": "<html><body><div class='cache'>Limited deal - code LIMIT10</div></body></html>",
+          "cache_key": "cache:rate-limit-merchant",
+          "cache_age_days": 3
+        },
+        "parse_html_tool": {
+          "tool_name": "parse_html_tool",
+          "merchant_id": "rate-limit-merchant",
+          "merchant_name": "Rate Limit Merchant",
+          "success": true,
+          "latency_ms": 1,
+          "token_estimate": 64,
+          "confidence": 0.9,
+          "source": null,
+          "warnings": [],
+          "title": "Rate Limit Merchant",
+          "meta_description": "",
+          "sections": [
+            {
+              "heading": "Limited deal - code LIMIT10",
+              "text": "Limited deal - code LIMIT10",
+              "tag": "div",
+              "attributes": {}
+            }
+          ],
+          "structured_text": [
+            "Limited deal - code LIMIT10"
+          ],
+          "links": [],
+          "malformed_nodes": 0
+        },
+        "extract_deals_tool": {
+          "tool_name": "extract_deals_tool",
+          "merchant_id": "rate-limit-merchant",
+          "merchant_name": "Rate Limit Merchant",
+          "success": true,
+          "latency_ms": 2,
+          "token_estimate": 64,
+          "confidence": 0.8500000000000001,
+          "source": null,
+          "warnings": [],
+          "deals": [
+            {
+              "deal_id": "rate-limit-merchant-1",
+              "headline": "Limited deal - code LIMIT10",
+              "discount": "10",
+              "coupon_code": "LIMIT10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Limited deal - code LIMIT10",
+              "raw_text": "Limited deal - code LIMIT10"
+            }
+          ],
+          "detected_patterns": [
+            "Limited deal - code LIMIT10"
+          ]
+        },
+        "compare_db_tool": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "rate-limit-merchant",
+          "merchant_name": "Rate Limit Merchant",
+          "success": true,
+          "latency_ms": 1,
+          "token_estimate": 48,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "rate-limit-merchant-1",
+              "headline": "Limited deal - code LIMIT10",
+              "classification": "Fresh",
+              "reason": "Extraction matches canonical mock DB state",
+              "db_snapshot": {
+                "deal_id": "rate-limit-1",
+                "headline": "Limited deal",
+                "discount": null,
+                "coupon_code": "LIMIT10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "rate-limit-merchant-1",
+                "headline": "Limited deal - code LIMIT10",
+                "discount": "10",
+                "coupon_code": "LIMIT10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Limited deal - code LIMIT10",
+                "raw_text": "Limited deal - code LIMIT10"
+              }
+            }
+          ],
+          "fresh_count": 1,
+          "stale_count": 0,
+          "missing_count": 0,
+          "updated_count": 0
+        }
+      },
+      "step_history": [
+        {
+          "step_index": 1,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:11.410086+00:00",
+          "finished_at": "2026-05-21 10:08:11.410086+00:00",
+          "latency_ms": 353,
+          "token_estimate": 0,
+          "decision": "RETRY",
+          "action": {
+            "tool_name": "fetch_html_tool",
+            "arguments": {
+              "merchant_id": "rate-limit-merchant",
+              "merchant_name": "Rate Limit Merchant",
+              "step_index": 1,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/rate-limit-merchant",
+              "force_rate_limit": true
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 3,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "fetch_html_tool structured output"
+          },
+          "note": "transient failure on fetch_html_tool; retrying"
+        },
+        {
+          "step_index": 2,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:12.245036+00:00",
+          "finished_at": "2026-05-21 10:08:12.245036+00:00",
+          "latency_ms": 245,
+          "token_estimate": 32,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "google_cache_tool",
+            "arguments": {
+              "merchant_id": "rate-limit-merchant",
+              "merchant_name": "Rate Limit Merchant",
+              "step_index": 2,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/rate-limit-merchant"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "google_cache_tool structured output"
+          },
+          "note": "google_cache_tool succeeded; advancing pipeline"
+        },
+        {
+          "step_index": 3,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:12.356914+00:00",
+          "finished_at": "2026-05-21 10:08:12.356914+00:00",
+          "latency_ms": 87,
+          "token_estimate": 96,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "parse_html_tool",
+            "arguments": {
+              "merchant_id": "rate-limit-merchant",
+              "merchant_name": "Rate Limit Merchant",
+              "step_index": 3,
+              "fallback_from": null,
+              "retry_count": 0,
+              "html": "<html><body><div class='cache'>Limited deal - code LIMIT10</div></body></html>"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "parse_html_tool structured output"
+          },
+          "note": "continue planning with latest observations"
+        },
+        {
+          "step_index": 4,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:12.491887+00:00",
+          "finished_at": "2026-05-21 10:08:12.491887+00:00",
+          "latency_ms": 90,
+          "token_estimate": 160,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "extract_deals_tool",
+            "arguments": {
+              "merchant_id": "rate-limit-merchant",
+              "merchant_name": "Rate Limit Merchant",
+              "step_index": 4,
+              "fallback_from": null,
+              "retry_count": 0,
+              "html": "<html><body><div class='cache'>Limited deal - code LIMIT10</div></body></html>",
+              "sections": [
+                {
+                  "heading": "Limited deal - code LIMIT10",
+                  "text": "Limited deal - code LIMIT10",
+                  "tag": "div",
+                  "attributes": {}
+                }
+              ],
+              "structured_text": [
+                "Limited deal - code LIMIT10"
+              ]
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "extract_deals_tool structured output"
+          },
+          "note": "extracted 1 deals; moving to comparison"
+        },
+        {
+          "step_index": 5,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:12.641855+00:00",
+          "finished_at": "2026-05-21 10:08:12.641855+00:00",
+          "latency_ms": 130,
+          "token_estimate": 208,
+          "decision": "HALT",
+          "action": {
+            "tool_name": "compare_db_tool",
+            "arguments": {
+              "merchant_id": "rate-limit-merchant",
+              "merchant_name": "Rate Limit Merchant",
+              "step_index": 5,
+              "fallback_from": null,
+              "retry_count": 0,
+              "extracted_deals": [
+                {
+                  "deal_id": "rate-limit-merchant-1",
+                  "headline": "Limited deal - code LIMIT10",
+                  "discount": "10",
+                  "coupon_code": "LIMIT10",
+                  "expiry": null,
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.8500000000000001,
+                  "source_section": "Limited deal - code LIMIT10",
+                  "raw_text": "Limited deal - code LIMIT10"
+                }
+              ]
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "compare_db_tool structured output"
+          },
+          "note": "deal classification completed from compare_db_tool"
+        }
+      ],
+      "failure_count": 1,
+      "budget_usage": {
+        "token_estimate": 208,
+        "tool_calls": 5,
+        "failures": 1,
+        "iterations": 5,
+        "runtime_seconds": 1.688597500033211
+      },
+      "started_at": "2026-05-21 10:08:11.035376+00:00",
+      "last_updated_at": "2026-05-21 10:08:12.723658+00:00",
+      "budget": {
+        "max_tokens": 25000,
+        "max_tool_calls": 25,
+        "max_runtime_seconds": 180.0,
+        "max_failures": 5,
+        "max_iterations": 50
+      },
+      "finished": true,
+      "halted": true,
+      "halt_reason": "deal classification completed from compare_db_tool",
+      "final_summary": {
+        "merchant_id": "rate-limit-merchant",
+        "merchant_name": "Rate Limit Merchant",
+        "halted": true,
+        "halt_reason": "deal classification completed from compare_db_tool",
+        "completed_actions": [
+          "google_cache_tool",
+          "parse_html_tool",
+          "extract_deals_tool",
+          "compare_db_tool"
+        ],
+        "failed_tools": [
+          "fetch_html_tool"
+        ],
+        "retry_counts": {
+          "fetch_html_tool": 1
+        },
+        "fallback_history": [],
+        "confidence_scores": {
+          "fetch_html_tool": 0.0,
+          "google_cache_tool": 0.76,
+          "parse_html_tool": 0.9,
+          "extract_deals_tool": 0.8500000000000001,
+          "compare_db_tool": 0.84
+        },
+        "extracted_deals": [
+          {
+            "deal_id": "rate-limit-merchant-1",
+            "headline": "Limited deal - code LIMIT10",
+            "discount": "10",
+            "coupon_code": "LIMIT10",
+            "expiry": null,
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.8500000000000001,
+            "source_section": "Limited deal - code LIMIT10",
+            "raw_text": "Limited deal - code LIMIT10"
+          }
+        ],
+        "merchant_classifications": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "rate-limit-merchant",
+          "merchant_name": "Rate Limit Merchant",
+          "success": true,
+          "latency_ms": 1,
+          "token_estimate": 48,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "rate-limit-merchant-1",
+              "headline": "Limited deal - code LIMIT10",
+              "classification": "Fresh",
+              "reason": "Extraction matches canonical mock DB state",
+              "db_snapshot": {
+                "deal_id": "rate-limit-1",
+                "headline": "Limited deal",
+                "discount": null,
+                "coupon_code": "LIMIT10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "rate-limit-merchant-1",
+                "headline": "Limited deal - code LIMIT10",
+                "discount": "10",
+                "coupon_code": "LIMIT10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Limited deal - code LIMIT10",
+                "raw_text": "Limited deal - code LIMIT10"
+              }
+            }
+          ],
+          "fresh_count": 1,
+          "stale_count": 0,
+          "missing_count": 0,
+          "updated_count": 0
+        },
+        "merchant_results": [
+          {
+            "deal_id": "rate-limit-merchant-1",
+            "headline": "Limited deal - code LIMIT10",
+            "classification": "Fresh",
+            "reason": "Extraction matches canonical mock DB state",
+            "db_snapshot": {
+              "deal_id": "rate-limit-1",
+              "headline": "Limited deal",
+              "discount": null,
+              "coupon_code": "LIMIT10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {
+              "deal_id": "rate-limit-merchant-1",
+              "headline": "Limited deal - code LIMIT10",
+              "discount": "10",
+              "coupon_code": "LIMIT10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Limited deal - code LIMIT10",
+              "raw_text": "Limited deal - code LIMIT10"
+            }
+          }
+        ],
+        "tool_calls": 6,
+        "failures": 1
+      },
+      "current_merchant": "Rate Limit Merchant",
+      "partial_report": {
+        "merchant_id": "rate-limit-merchant",
+        "merchant_name": "Rate Limit Merchant",
+        "reason": "deal classification completed from compare_db_tool",
+        "completed_actions": [
+          "google_cache_tool",
+          "parse_html_tool",
+          "extract_deals_tool",
+          "compare_db_tool"
+        ],
+        "failed_tools": [
+          "fetch_html_tool"
+        ],
+        "observations": [
+          "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 264, \"token_estimate\": 39, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"origin fetch rate limited\", \"details\": {\"status_code\": 429, \"merchant_id\": \"rate-limit-merchant\", \"url\": \"https://example.com/rate-limit-merchant\"}}, \"retry_count\": 0, \"failure_kind\": \"TRANSIENT\", \"recovery_signal\": null}",
+          "{\"tool_name\": \"google_cache_tool\", \"success\": true, \"latency_ms\": 104, \"token_estimate\": 98, \"confidence\": 0.76, \"output_summary\": \"cache age_days=3\", \"payload\": {\"tool_name\": \"google_cache_tool\", \"merchant_id\": \"rate-limit-merchant\", \"merchant_name\": \"Rate Limit Merchant\", \"success\": true, \"latency_ms\": 101, \"token_estimate\": 32, \"confidence\": 0.76, \"source\": \"google-cache\", \"warnings\": [], \"cached_html\": \"<html><body><div class='cache'>Limited deal - code LIMIT10</div></body></html>\", \"cache_key\": \"cache:rate-limit-merchant\", \"cache_age_days\": 3}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"parse_html_tool\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 122, \"confidence\": 0.9, \"output_summary\": \"parsed sections=1 malformed=0\", \"payload\": {\"tool_name\": \"parse_html_tool\", \"merchant_id\": \"rate-limit-merchant\", \"merchant_name\": \"Rate Limit Merchant\", \"success\": true, \"latency_ms\": 1, \"token_estimate\": 64, \"confidence\": 0.9, \"source\": null, \"warnings\": [], \"title\": \"Rate Limit Merchant\", \"meta_description\": \"\", \"sections\": [{\"heading\": \"Limited deal - code LIMIT10\", \"text\": \"Limited deal - code LIMIT10\", \"tag\": \"div\", \"attributes\": {}}], \"structured_text\": [\"Limited deal - code LIMIT10\"], \"links\": [], \"malformed_nodes\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"extract_deals_tool\", \"success\": true, \"latency_ms\": 4, \"token_estimate\": 152, \"confidence\": 0.8500000000000001, \"output_summary\": \"extracted deals=1\", \"payload\": {\"tool_name\": \"extract_deals_tool\", \"merchant_id\": \"rate-limit-merchant\", \"merchant_name\": \"Rate Limit Merchant\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 64, \"confidence\": 0.8500000000000001, \"source\": null, \"warnings\": [], \"deals\": [{\"deal_id\": \"rate-limit-merchant-1\", \"headline\": \"Limited deal - code LIMIT10\", \"discount\": \"10\", \"coupon_code\": \"LIMIT10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Limited deal - code LIMIT10\", \"raw_text\": \"Limited deal - code LIMIT10\"}], \"detected_patterns\": [\"Limited deal - code LIMIT10\"]}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"compare_db_tool\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 250, \"confidence\": 0.84, \"output_summary\": \"classification fresh=1 stale=0 missing=0 updated=0\", \"payload\": {\"tool_name\": \"compare_db_tool\", \"merchant_id\": \"rate-limit-merchant\", \"merchant_name\": \"Rate Limit Merchant\", \"success\": true, \"latency_ms\": 1, \"token_estimate\": 48, \"confidence\": 0.84, \"source\": null, \"warnings\": [], \"comparisons\": [{\"deal_id\": \"rate-limit-merchant-1\", \"headline\": \"Limited deal - code LIMIT10\", \"classification\": \"Fresh\", \"reason\": \"Extraction matches canonical mock DB state\", \"db_snapshot\": {\"deal_id\": \"rate-limit-1\", \"headline\": \"Limited deal\", \"discount\": null, \"coupon_code\": \"LIMIT10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {\"deal_id\": \"rate-limit-merchant-1\", \"headline\": \"Limited deal - code LIMIT10\", \"discount\": \"10\", \"coupon_code\": \"LIMIT10\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Limited deal - code LIMIT10\", \"raw_text\": \"Limited deal - code LIMIT10\"}}], \"fresh_count\": 1, \"stale_count\": 0, \"missing_count\": 0, \"updated_count\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}"
+        ],
+        "failure_count": 1,
+        "tool_calls": 6
+      },
+      "extracted_deals": [
+        {
+          "deal_id": "rate-limit-merchant-1",
+          "headline": "Limited deal - code LIMIT10",
+          "discount": "10",
+          "coupon_code": "LIMIT10",
+          "expiry": null,
+          "conditions": null,
+          "deal_type": "coupon",
+          "confidence": 0.8500000000000001,
+          "source_section": "Limited deal - code LIMIT10",
+          "raw_text": "Limited deal - code LIMIT10"
+        }
+      ],
+      "merchant_classifications": {
+        "tool_name": "compare_db_tool",
+        "merchant_id": "rate-limit-merchant",
+        "merchant_name": "Rate Limit Merchant",
+        "success": true,
+        "latency_ms": 1,
+        "token_estimate": 48,
+        "confidence": 0.84,
+        "source": null,
+        "warnings": [],
+        "comparisons": [
+          {
+            "deal_id": "rate-limit-merchant-1",
+            "headline": "Limited deal - code LIMIT10",
+            "classification": "Fresh",
+            "reason": "Extraction matches canonical mock DB state",
+            "db_snapshot": {
+              "deal_id": "rate-limit-1",
+              "headline": "Limited deal",
+              "discount": null,
+              "coupon_code": "LIMIT10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {
+              "deal_id": "rate-limit-merchant-1",
+              "headline": "Limited deal - code LIMIT10",
+              "discount": "10",
+              "coupon_code": "LIMIT10",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Limited deal - code LIMIT10",
+              "raw_text": "Limited deal - code LIMIT10"
+            }
+          }
+        ],
+        "fresh_count": 1,
+        "stale_count": 0,
+        "missing_count": 0,
+        "updated_count": 0
+      },
+      "merchant_results": [
+        {
+          "deal_id": "rate-limit-merchant-1",
+          "headline": "Limited deal - code LIMIT10",
+          "classification": "Fresh",
+          "reason": "Extraction matches canonical mock DB state",
+          "db_snapshot": {
+            "deal_id": "rate-limit-1",
+            "headline": "Limited deal",
+            "discount": null,
+            "coupon_code": "LIMIT10",
+            "expiry": null,
+            "conditions": null,
+            "deal_type": "coupon",
+            "status": "Fresh"
+          },
+          "extracted_snapshot": {
+            "deal_id": "rate-limit-merchant-1",
+            "headline": "Limited deal - code LIMIT10",
+            "discount": "10",
+            "coupon_code": "LIMIT10",
+            "expiry": null,
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.8500000000000001,
+            "source_section": "Limited deal - code LIMIT10",
+            "raw_text": "Limited deal - code LIMIT10"
+          }
+        }
+      ],
+      "confidence_scores": {
+        "fetch_html_tool": 0.0,
+        "google_cache_tool": 0.76,
+        "parse_html_tool": 0.9,
+        "extract_deals_tool": 0.8500000000000001,
+        "compare_db_tool": 0.84
+      },
+      "current_observation": {
+        "tool_name": "compare_db_tool",
+        "success": true,
+        "latency_ms": 3,
+        "token_estimate": 250,
+        "confidence": 0.84,
+        "output_summary": "classification fresh=1 stale=0 missing=0 updated=0",
+        "payload": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "rate-limit-merchant",
+          "merchant_name": "Rate Limit Merchant",
+          "success": true,
+          "latency_ms": 1,
+          "token_estimate": 48,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "rate-limit-merchant-1",
+              "headline": "Limited deal - code LIMIT10",
+              "classification": "Fresh",
+              "reason": "Extraction matches canonical mock DB state",
+              "db_snapshot": {
+                "deal_id": "rate-limit-1",
+                "headline": "Limited deal",
+                "discount": null,
+                "coupon_code": "LIMIT10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "rate-limit-merchant-1",
+                "headline": "Limited deal - code LIMIT10",
+                "discount": "10",
+                "coupon_code": "LIMIT10",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Limited deal - code LIMIT10",
+                "raw_text": "Limited deal - code LIMIT10"
+              }
+            }
+          ],
+          "fresh_count": 1,
+          "stale_count": 0,
+          "missing_count": 0,
+          "updated_count": 0
+        },
+        "retry_count": 0,
+        "failure_kind": null,
+        "recovery_signal": null
+      }
+    }
+  ]
+}

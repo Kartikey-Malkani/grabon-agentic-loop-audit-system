@@ -1,0 +1,1202 @@
+{
+  "scenario_id": "happy-updated-detection",
+  "category": "happy_path",
+  "description": "Detect updated deals after comparison against the mock DB.",
+  "seed": 15,
+  "merchants": [
+    [
+      "flipkart",
+      "Flipkart"
+    ]
+  ],
+  "notes": "",
+  "states": [
+    {
+      "run_id": "bf6b0bce-d0b6-4a1e-b34f-39ccbb288621",
+      "merchant_id": "flipkart",
+      "merchant_name": "Flipkart",
+      "current_phase": "HALT",
+      "current_action": {
+        "tool_name": "compare_db_tool",
+        "arguments": {
+          "merchant_id": "flipkart",
+          "merchant_name": "Flipkart",
+          "step_index": 5,
+          "fallback_from": null,
+          "retry_count": 0,
+          "extracted_deals": [
+            {
+              "deal_id": "flipkart-1",
+              "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "discount": "50% off",
+              "coupon_code": null,
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+            }
+          ]
+        },
+        "timeout_seconds": 30.0,
+        "retry_policy": {
+          "max_attempts": 2,
+          "initial_backoff_seconds": 0.5,
+          "max_backoff_seconds": 8.0,
+          "jitter_ratio": 0.2,
+          "retry_on": [
+            "TRANSIENT"
+          ]
+        },
+        "expected_output": "compare_db_tool structured output"
+      },
+      "objective": "Audit merchant deal pages and classify deal state",
+      "plan": [
+        "fetch_html_tool",
+        "google_cache_tool",
+        "parse_html_tool",
+        "extract_deals_tool",
+        "compare_db_tool"
+      ],
+      "observations": [
+        "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 184, \"token_estimate\": 34, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"origin fetch rate limited\", \"details\": {\"status_code\": 429, \"merchant_id\": \"flipkart\", \"url\": \"https://example.com/flipkart\"}}, \"retry_count\": 0, \"failure_kind\": \"TRANSIENT\", \"recovery_signal\": null}",
+        "{\"tool_name\": \"google_cache_tool\", \"success\": true, \"latency_ms\": 81, \"token_estimate\": 106, \"confidence\": 0.76, \"output_summary\": \"cache age_days=2\", \"payload\": {\"tool_name\": \"google_cache_tool\", \"merchant_id\": \"flipkart\", \"merchant_name\": \"Flipkart\", \"success\": true, \"latency_ms\": 79, \"token_estimate\": 35, \"confidence\": 0.76, \"source\": \"google-cache\", \"warnings\": [], \"cached_html\": \"\\n    <html><body><div class=\\\"cache-note\\\">Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026</div></body></html>\\n    \", \"cache_key\": \"cache:flipkart\", \"cache_age_days\": 2}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"parse_html_tool\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 149, \"confidence\": 0.9, \"output_summary\": \"parsed sections=1 malformed=0\", \"payload\": {\"tool_name\": \"parse_html_tool\", \"merchant_id\": \"flipkart\", \"merchant_name\": \"Flipkart\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 64, \"confidence\": 0.9, \"source\": null, \"warnings\": [], \"title\": \"Flipkart\", \"meta_description\": \"\", \"sections\": [{\"heading\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"text\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"tag\": \"div\", \"attributes\": {}}], \"structured_text\": [\"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\"], \"links\": [], \"malformed_nodes\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"extract_deals_tool\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 193, \"confidence\": 0.8500000000000001, \"output_summary\": \"extracted deals=1\", \"payload\": {\"tool_name\": \"extract_deals_tool\", \"merchant_id\": \"flipkart\", \"merchant_name\": \"Flipkart\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 64, \"confidence\": 0.8500000000000001, \"source\": null, \"warnings\": [], \"deals\": [{\"deal_id\": \"flipkart-1\", \"headline\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"discount\": \"50% off\", \"coupon_code\": null, \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"raw_text\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\"}], \"detected_patterns\": [\"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\"]}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"compare_db_tool\", \"success\": true, \"latency_ms\": 24, \"token_estimate\": 467, \"confidence\": 0.84, \"output_summary\": \"classification fresh=1 stale=0 missing=2 updated=0\", \"payload\": {\"tool_name\": \"compare_db_tool\", \"merchant_id\": \"flipkart\", \"merchant_name\": \"Flipkart\", \"success\": true, \"latency_ms\": 21, \"token_estimate\": 72, \"confidence\": 0.84, \"source\": null, \"warnings\": [], \"comparisons\": [{\"deal_id\": \"flipkart-1\", \"headline\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"classification\": \"Fresh\", \"reason\": \"No canonical record matched; treating as newly observed deal\", \"db_snapshot\": {}, \"extracted_snapshot\": {\"deal_id\": \"flipkart-1\", \"headline\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"discount\": \"50% off\", \"coupon_code\": null, \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"raw_text\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\"}}, {\"deal_id\": \"flipkart-headphones-50\", \"headline\": \"Flat 50% off on headphones\", \"classification\": \"Missing\", \"reason\": \"Canonical deal missing from current extraction\", \"db_snapshot\": {\"deal_id\": \"flipkart-headphones-50\", \"headline\": \"Flat 50% off on headphones\", \"discount\": \"50%\", \"coupon_code\": \"SOUND50\", \"expiry\": \"2026-05-31\", \"conditions\": \"Selected models only\", \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {}}, {\"deal_id\": \"flipkart-hdfc-10\", \"headline\": \"Bank offer: 10% instant discount\", \"classification\": \"Missing\", \"reason\": \"Canonical deal missing from current extraction\", \"db_snapshot\": {\"deal_id\": \"flipkart-hdfc-10\", \"headline\": \"Bank offer: 10% instant discount\", \"discount\": \"10%\", \"coupon_code\": \"HDFC10\", \"expiry\": null, \"conditions\": \"Valid on cards\", \"deal_type\": \"bank-offer\", \"status\": \"Stale\"}, \"extracted_snapshot\": {}}], \"fresh_count\": 1, \"stale_count\": 0, \"missing_count\": 2, \"updated_count\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}"
+      ],
+      "completed_actions": [
+        "google_cache_tool",
+        "parse_html_tool",
+        "extract_deals_tool",
+        "compare_db_tool"
+      ],
+      "failed_tools": [
+        "fetch_html_tool"
+      ],
+      "retry_counts": {
+        "fetch_html_tool": 1
+      },
+      "fallback_history": [],
+      "reasoning_trace": [
+        "plan::fetch_html_tool",
+        "failure[TRANSIENT]::fetch_html_tool::origin fetch rate limited",
+        "observe::fetch_html_tool::False",
+        "plan::google_cache_tool",
+        "observe::google_cache_tool::True",
+        "plan::parse_html_tool",
+        "observe::parse_html_tool::True",
+        "plan::extract_deals_tool",
+        "observe::extract_deals_tool::True",
+        "plan::compare_db_tool",
+        "observe::compare_db_tool::True"
+      ],
+      "decisions": [
+        {
+          "decision": "RETRY",
+          "next_phase": "ACT",
+          "rationale": "transient failure on fetch_html_tool; retrying",
+          "should_replan": false,
+          "should_retry": true,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "google_cache_tool succeeded; advancing pipeline",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "continue planning with latest observations",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "extracted 1 deals; moving to comparison",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "HALT",
+          "next_phase": "HALT",
+          "rationale": "deal classification completed from compare_db_tool",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": true,
+          "fallback_tool": null
+        }
+      ],
+      "tool_history": [
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:07.707628+00:00",
+          "finished_at": "2026-05-21 10:08:07.707628+00:00",
+          "success": false,
+          "latency_ms": null,
+          "attempt": 1,
+          "error": "origin fetch rate limited",
+          "input_payload": {
+            "merchant_id": "flipkart",
+            "merchant_name": "Flipkart",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/flipkart"
+          },
+          "output_payload": null
+        },
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:07.708227+00:00",
+          "finished_at": "2026-05-21 10:08:07.707628+00:00",
+          "success": false,
+          "latency_ms": 184,
+          "attempt": 1,
+          "error": "origin fetch rate limited",
+          "input_payload": {
+            "merchant_id": "flipkart",
+            "merchant_name": "Flipkart",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/flipkart"
+          },
+          "output_payload": {
+            "tool_name": "fetch_html_tool",
+            "success": false,
+            "latency_ms": 184,
+            "token_estimate": 34,
+            "confidence": 0.0,
+            "output_summary": "fetched html length=0",
+            "payload": {
+              "error": "origin fetch rate limited",
+              "details": {
+                "status_code": 429,
+                "merchant_id": "flipkart",
+                "url": "https://example.com/flipkart"
+              }
+            },
+            "retry_count": 0,
+            "failure_kind": "TRANSIENT",
+            "recovery_signal": null
+          }
+        },
+        {
+          "tool_name": "google_cache_tool",
+          "started_at": "2026-05-21 10:08:08.503289+00:00",
+          "finished_at": "2026-05-21 10:08:08.503289+00:00",
+          "success": true,
+          "latency_ms": 81,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "flipkart",
+            "merchant_name": "Flipkart",
+            "step_index": 2,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/flipkart"
+          },
+          "output_payload": {
+            "tool_name": "google_cache_tool",
+            "merchant_id": "flipkart",
+            "merchant_name": "Flipkart",
+            "success": true,
+            "latency_ms": 79,
+            "token_estimate": 35,
+            "confidence": 0.76,
+            "source": "google-cache",
+            "warnings": [],
+            "cached_html": "\n    <html><body><div class=\"cache-note\">Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026</div></body></html>\n    ",
+            "cache_key": "cache:flipkart",
+            "cache_age_days": 2
+          }
+        },
+        {
+          "tool_name": "parse_html_tool",
+          "started_at": "2026-05-21 10:08:08.631975+00:00",
+          "finished_at": "2026-05-21 10:08:08.631975+00:00",
+          "success": true,
+          "latency_ms": 3,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "flipkart",
+            "merchant_name": "Flipkart",
+            "step_index": 3,
+            "fallback_from": null,
+            "retry_count": 0,
+            "html": "\n    <html><body><div class=\"cache-note\">Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026</div></body></html>\n    "
+          },
+          "output_payload": {
+            "tool_name": "parse_html_tool",
+            "merchant_id": "flipkart",
+            "merchant_name": "Flipkart",
+            "success": true,
+            "latency_ms": 2,
+            "token_estimate": 64,
+            "confidence": 0.9,
+            "source": null,
+            "warnings": [],
+            "title": "Flipkart",
+            "meta_description": "",
+            "sections": [
+              {
+                "heading": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "tag": "div",
+                "attributes": {}
+              }
+            ],
+            "structured_text": [
+              "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+            ],
+            "links": [],
+            "malformed_nodes": 0
+          }
+        },
+        {
+          "tool_name": "extract_deals_tool",
+          "started_at": "2026-05-21 10:08:08.761828+00:00",
+          "finished_at": "2026-05-21 10:08:08.761828+00:00",
+          "success": true,
+          "latency_ms": 3,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "flipkart",
+            "merchant_name": "Flipkart",
+            "step_index": 4,
+            "fallback_from": null,
+            "retry_count": 0,
+            "html": "\n    <html><body><div class=\"cache-note\">Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026</div></body></html>\n    ",
+            "sections": [
+              {
+                "heading": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "tag": "div",
+                "attributes": {}
+              }
+            ],
+            "structured_text": [
+              "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+            ]
+          },
+          "output_payload": {
+            "tool_name": "extract_deals_tool",
+            "merchant_id": "flipkart",
+            "merchant_name": "Flipkart",
+            "success": true,
+            "latency_ms": 2,
+            "token_estimate": 64,
+            "confidence": 0.8500000000000001,
+            "source": null,
+            "warnings": [],
+            "deals": [
+              {
+                "deal_id": "flipkart-1",
+                "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "discount": "50% off",
+                "coupon_code": null,
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+              }
+            ],
+            "detected_patterns": [
+              "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+            ]
+          }
+        },
+        {
+          "tool_name": "compare_db_tool",
+          "started_at": "2026-05-21 10:08:08.889408+00:00",
+          "finished_at": "2026-05-21 10:08:08.889408+00:00",
+          "success": true,
+          "latency_ms": 24,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "flipkart",
+            "merchant_name": "Flipkart",
+            "step_index": 5,
+            "fallback_from": null,
+            "retry_count": 0,
+            "extracted_deals": [
+              {
+                "deal_id": "flipkart-1",
+                "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "discount": "50% off",
+                "coupon_code": null,
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+              }
+            ]
+          },
+          "output_payload": {
+            "tool_name": "compare_db_tool",
+            "merchant_id": "flipkart",
+            "merchant_name": "Flipkart",
+            "success": true,
+            "latency_ms": 21,
+            "token_estimate": 72,
+            "confidence": 0.84,
+            "source": null,
+            "warnings": [],
+            "comparisons": [
+              {
+                "deal_id": "flipkart-1",
+                "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "classification": "Fresh",
+                "reason": "No canonical record matched; treating as newly observed deal",
+                "db_snapshot": {},
+                "extracted_snapshot": {
+                  "deal_id": "flipkart-1",
+                  "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                  "discount": "50% off",
+                  "coupon_code": null,
+                  "expiry": "2026-05-31",
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.8500000000000001,
+                  "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                  "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+                }
+              },
+              {
+                "deal_id": "flipkart-headphones-50",
+                "headline": "Flat 50% off on headphones",
+                "classification": "Missing",
+                "reason": "Canonical deal missing from current extraction",
+                "db_snapshot": {
+                  "deal_id": "flipkart-headphones-50",
+                  "headline": "Flat 50% off on headphones",
+                  "discount": "50%",
+                  "coupon_code": "SOUND50",
+                  "expiry": "2026-05-31",
+                  "conditions": "Selected models only",
+                  "deal_type": "coupon",
+                  "status": "Fresh"
+                },
+                "extracted_snapshot": {}
+              },
+              {
+                "deal_id": "flipkart-hdfc-10",
+                "headline": "Bank offer: 10% instant discount",
+                "classification": "Missing",
+                "reason": "Canonical deal missing from current extraction",
+                "db_snapshot": {
+                  "deal_id": "flipkart-hdfc-10",
+                  "headline": "Bank offer: 10% instant discount",
+                  "discount": "10%",
+                  "coupon_code": "HDFC10",
+                  "expiry": null,
+                  "conditions": "Valid on cards",
+                  "deal_type": "bank-offer",
+                  "status": "Stale"
+                },
+                "extracted_snapshot": {}
+              }
+            ],
+            "fresh_count": 1,
+            "stale_count": 0,
+            "missing_count": 2,
+            "updated_count": 0
+          }
+        }
+      ],
+      "tool_outputs": {
+        "fetch_html_tool": {
+          "error": "origin fetch rate limited",
+          "details": {
+            "status_code": 429,
+            "merchant_id": "flipkart",
+            "url": "https://example.com/flipkart"
+          }
+        },
+        "google_cache_tool": {
+          "tool_name": "google_cache_tool",
+          "merchant_id": "flipkart",
+          "merchant_name": "Flipkart",
+          "success": true,
+          "latency_ms": 79,
+          "token_estimate": 35,
+          "confidence": 0.76,
+          "source": "google-cache",
+          "warnings": [],
+          "cached_html": "\n    <html><body><div class=\"cache-note\">Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026</div></body></html>\n    ",
+          "cache_key": "cache:flipkart",
+          "cache_age_days": 2
+        },
+        "parse_html_tool": {
+          "tool_name": "parse_html_tool",
+          "merchant_id": "flipkart",
+          "merchant_name": "Flipkart",
+          "success": true,
+          "latency_ms": 2,
+          "token_estimate": 64,
+          "confidence": 0.9,
+          "source": null,
+          "warnings": [],
+          "title": "Flipkart",
+          "meta_description": "",
+          "sections": [
+            {
+              "heading": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "tag": "div",
+              "attributes": {}
+            }
+          ],
+          "structured_text": [
+            "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+          ],
+          "links": [],
+          "malformed_nodes": 0
+        },
+        "extract_deals_tool": {
+          "tool_name": "extract_deals_tool",
+          "merchant_id": "flipkart",
+          "merchant_name": "Flipkart",
+          "success": true,
+          "latency_ms": 2,
+          "token_estimate": 64,
+          "confidence": 0.8500000000000001,
+          "source": null,
+          "warnings": [],
+          "deals": [
+            {
+              "deal_id": "flipkart-1",
+              "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "discount": "50% off",
+              "coupon_code": null,
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+            }
+          ],
+          "detected_patterns": [
+            "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+          ]
+        },
+        "compare_db_tool": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "flipkart",
+          "merchant_name": "Flipkart",
+          "success": true,
+          "latency_ms": 21,
+          "token_estimate": 72,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "flipkart-1",
+              "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "classification": "Fresh",
+              "reason": "No canonical record matched; treating as newly observed deal",
+              "db_snapshot": {},
+              "extracted_snapshot": {
+                "deal_id": "flipkart-1",
+                "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "discount": "50% off",
+                "coupon_code": null,
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+              }
+            },
+            {
+              "deal_id": "flipkart-headphones-50",
+              "headline": "Flat 50% off on headphones",
+              "classification": "Missing",
+              "reason": "Canonical deal missing from current extraction",
+              "db_snapshot": {
+                "deal_id": "flipkart-headphones-50",
+                "headline": "Flat 50% off on headphones",
+                "discount": "50%",
+                "coupon_code": "SOUND50",
+                "expiry": "2026-05-31",
+                "conditions": "Selected models only",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {}
+            },
+            {
+              "deal_id": "flipkart-hdfc-10",
+              "headline": "Bank offer: 10% instant discount",
+              "classification": "Missing",
+              "reason": "Canonical deal missing from current extraction",
+              "db_snapshot": {
+                "deal_id": "flipkart-hdfc-10",
+                "headline": "Bank offer: 10% instant discount",
+                "discount": "10%",
+                "coupon_code": "HDFC10",
+                "expiry": null,
+                "conditions": "Valid on cards",
+                "deal_type": "bank-offer",
+                "status": "Stale"
+              },
+              "extracted_snapshot": {}
+            }
+          ],
+          "fresh_count": 1,
+          "stale_count": 0,
+          "missing_count": 2,
+          "updated_count": 0
+        }
+      },
+      "step_history": [
+        {
+          "step_index": 1,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:07.759740+00:00",
+          "finished_at": "2026-05-21 10:08:07.759740+00:00",
+          "latency_ms": 281,
+          "token_estimate": 0,
+          "decision": "RETRY",
+          "action": {
+            "tool_name": "fetch_html_tool",
+            "arguments": {
+              "merchant_id": "flipkart",
+              "merchant_name": "Flipkart",
+              "step_index": 1,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/flipkart"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 3,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "fetch_html_tool structured output"
+          },
+          "note": "transient failure on fetch_html_tool; retrying"
+        },
+        {
+          "step_index": 2,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:08.568199+00:00",
+          "finished_at": "2026-05-21 10:08:08.568199+00:00",
+          "latency_ms": 187,
+          "token_estimate": 35,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "google_cache_tool",
+            "arguments": {
+              "merchant_id": "flipkart",
+              "merchant_name": "Flipkart",
+              "step_index": 2,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/flipkart"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "google_cache_tool structured output"
+          },
+          "note": "google_cache_tool succeeded; advancing pipeline"
+        },
+        {
+          "step_index": 3,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:08.678816+00:00",
+          "finished_at": "2026-05-21 10:08:08.678816+00:00",
+          "latency_ms": 89,
+          "token_estimate": 99,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "parse_html_tool",
+            "arguments": {
+              "merchant_id": "flipkart",
+              "merchant_name": "Flipkart",
+              "step_index": 3,
+              "fallback_from": null,
+              "retry_count": 0,
+              "html": "\n    <html><body><div class=\"cache-note\">Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026</div></body></html>\n    "
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "parse_html_tool structured output"
+          },
+          "note": "continue planning with latest observations"
+        },
+        {
+          "step_index": 4,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:08.803542+00:00",
+          "finished_at": "2026-05-21 10:08:08.803542+00:00",
+          "latency_ms": 101,
+          "token_estimate": 163,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "extract_deals_tool",
+            "arguments": {
+              "merchant_id": "flipkart",
+              "merchant_name": "Flipkart",
+              "step_index": 4,
+              "fallback_from": null,
+              "retry_count": 0,
+              "html": "\n    <html><body><div class=\"cache-note\">Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026</div></body></html>\n    ",
+              "sections": [
+                {
+                  "heading": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                  "text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                  "tag": "div",
+                  "attributes": {}
+                }
+              ],
+              "structured_text": [
+                "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+              ]
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "extract_deals_tool structured output"
+          },
+          "note": "extracted 1 deals; moving to comparison"
+        },
+        {
+          "step_index": 5,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:08.939663+00:00",
+          "finished_at": "2026-05-21 10:08:08.939663+00:00",
+          "latency_ms": 113,
+          "token_estimate": 235,
+          "decision": "HALT",
+          "action": {
+            "tool_name": "compare_db_tool",
+            "arguments": {
+              "merchant_id": "flipkart",
+              "merchant_name": "Flipkart",
+              "step_index": 5,
+              "fallback_from": null,
+              "retry_count": 0,
+              "extracted_deals": [
+                {
+                  "deal_id": "flipkart-1",
+                  "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                  "discount": "50% off",
+                  "coupon_code": null,
+                  "expiry": "2026-05-31",
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.8500000000000001,
+                  "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                  "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+                }
+              ]
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "compare_db_tool structured output"
+          },
+          "note": "deal classification completed from compare_db_tool"
+        }
+      ],
+      "failure_count": 1,
+      "budget_usage": {
+        "token_estimate": 235,
+        "tool_calls": 5,
+        "failures": 1,
+        "iterations": 5,
+        "runtime_seconds": 1.5396807999932207
+      },
+      "started_at": "2026-05-21 10:08:07.456320+00:00",
+      "last_updated_at": "2026-05-21 10:08:08.996189+00:00",
+      "budget": {
+        "max_tokens": 25000,
+        "max_tool_calls": 25,
+        "max_runtime_seconds": 180.0,
+        "max_failures": 5,
+        "max_iterations": 50
+      },
+      "finished": true,
+      "halted": true,
+      "halt_reason": "deal classification completed from compare_db_tool",
+      "final_summary": {
+        "merchant_id": "flipkart",
+        "merchant_name": "Flipkart",
+        "halted": true,
+        "halt_reason": "deal classification completed from compare_db_tool",
+        "completed_actions": [
+          "google_cache_tool",
+          "parse_html_tool",
+          "extract_deals_tool",
+          "compare_db_tool"
+        ],
+        "failed_tools": [
+          "fetch_html_tool"
+        ],
+        "retry_counts": {
+          "fetch_html_tool": 1
+        },
+        "fallback_history": [],
+        "confidence_scores": {
+          "fetch_html_tool": 0.0,
+          "google_cache_tool": 0.76,
+          "parse_html_tool": 0.9,
+          "extract_deals_tool": 0.8500000000000001,
+          "compare_db_tool": 0.84
+        },
+        "extracted_deals": [
+          {
+            "deal_id": "flipkart-1",
+            "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+            "discount": "50% off",
+            "coupon_code": null,
+            "expiry": "2026-05-31",
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.8500000000000001,
+            "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+            "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+          }
+        ],
+        "merchant_classifications": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "flipkart",
+          "merchant_name": "Flipkart",
+          "success": true,
+          "latency_ms": 21,
+          "token_estimate": 72,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "flipkart-1",
+              "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "classification": "Fresh",
+              "reason": "No canonical record matched; treating as newly observed deal",
+              "db_snapshot": {},
+              "extracted_snapshot": {
+                "deal_id": "flipkart-1",
+                "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "discount": "50% off",
+                "coupon_code": null,
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+              }
+            },
+            {
+              "deal_id": "flipkart-headphones-50",
+              "headline": "Flat 50% off on headphones",
+              "classification": "Missing",
+              "reason": "Canonical deal missing from current extraction",
+              "db_snapshot": {
+                "deal_id": "flipkart-headphones-50",
+                "headline": "Flat 50% off on headphones",
+                "discount": "50%",
+                "coupon_code": "SOUND50",
+                "expiry": "2026-05-31",
+                "conditions": "Selected models only",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {}
+            },
+            {
+              "deal_id": "flipkart-hdfc-10",
+              "headline": "Bank offer: 10% instant discount",
+              "classification": "Missing",
+              "reason": "Canonical deal missing from current extraction",
+              "db_snapshot": {
+                "deal_id": "flipkart-hdfc-10",
+                "headline": "Bank offer: 10% instant discount",
+                "discount": "10%",
+                "coupon_code": "HDFC10",
+                "expiry": null,
+                "conditions": "Valid on cards",
+                "deal_type": "bank-offer",
+                "status": "Stale"
+              },
+              "extracted_snapshot": {}
+            }
+          ],
+          "fresh_count": 1,
+          "stale_count": 0,
+          "missing_count": 2,
+          "updated_count": 0
+        },
+        "merchant_results": [
+          {
+            "deal_id": "flipkart-1",
+            "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+            "classification": "Fresh",
+            "reason": "No canonical record matched; treating as newly observed deal",
+            "db_snapshot": {},
+            "extracted_snapshot": {
+              "deal_id": "flipkart-1",
+              "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "discount": "50% off",
+              "coupon_code": null,
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+            }
+          },
+          {
+            "deal_id": "flipkart-headphones-50",
+            "headline": "Flat 50% off on headphones",
+            "classification": "Missing",
+            "reason": "Canonical deal missing from current extraction",
+            "db_snapshot": {
+              "deal_id": "flipkart-headphones-50",
+              "headline": "Flat 50% off on headphones",
+              "discount": "50%",
+              "coupon_code": "SOUND50",
+              "expiry": "2026-05-31",
+              "conditions": "Selected models only",
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {}
+          },
+          {
+            "deal_id": "flipkart-hdfc-10",
+            "headline": "Bank offer: 10% instant discount",
+            "classification": "Missing",
+            "reason": "Canonical deal missing from current extraction",
+            "db_snapshot": {
+              "deal_id": "flipkart-hdfc-10",
+              "headline": "Bank offer: 10% instant discount",
+              "discount": "10%",
+              "coupon_code": "HDFC10",
+              "expiry": null,
+              "conditions": "Valid on cards",
+              "deal_type": "bank-offer",
+              "status": "Stale"
+            },
+            "extracted_snapshot": {}
+          }
+        ],
+        "tool_calls": 6,
+        "failures": 1
+      },
+      "current_merchant": "Flipkart",
+      "partial_report": {
+        "merchant_id": "flipkart",
+        "merchant_name": "Flipkart",
+        "reason": "deal classification completed from compare_db_tool",
+        "completed_actions": [
+          "google_cache_tool",
+          "parse_html_tool",
+          "extract_deals_tool",
+          "compare_db_tool"
+        ],
+        "failed_tools": [
+          "fetch_html_tool"
+        ],
+        "observations": [
+          "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 184, \"token_estimate\": 34, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"origin fetch rate limited\", \"details\": {\"status_code\": 429, \"merchant_id\": \"flipkart\", \"url\": \"https://example.com/flipkart\"}}, \"retry_count\": 0, \"failure_kind\": \"TRANSIENT\", \"recovery_signal\": null}",
+          "{\"tool_name\": \"google_cache_tool\", \"success\": true, \"latency_ms\": 81, \"token_estimate\": 106, \"confidence\": 0.76, \"output_summary\": \"cache age_days=2\", \"payload\": {\"tool_name\": \"google_cache_tool\", \"merchant_id\": \"flipkart\", \"merchant_name\": \"Flipkart\", \"success\": true, \"latency_ms\": 79, \"token_estimate\": 35, \"confidence\": 0.76, \"source\": \"google-cache\", \"warnings\": [], \"cached_html\": \"\\n    <html><body><div class=\\\"cache-note\\\">Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026</div></body></html>\\n    \", \"cache_key\": \"cache:flipkart\", \"cache_age_days\": 2}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"parse_html_tool\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 149, \"confidence\": 0.9, \"output_summary\": \"parsed sections=1 malformed=0\", \"payload\": {\"tool_name\": \"parse_html_tool\", \"merchant_id\": \"flipkart\", \"merchant_name\": \"Flipkart\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 64, \"confidence\": 0.9, \"source\": null, \"warnings\": [], \"title\": \"Flipkart\", \"meta_description\": \"\", \"sections\": [{\"heading\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"text\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"tag\": \"div\", \"attributes\": {}}], \"structured_text\": [\"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\"], \"links\": [], \"malformed_nodes\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"extract_deals_tool\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 193, \"confidence\": 0.8500000000000001, \"output_summary\": \"extracted deals=1\", \"payload\": {\"tool_name\": \"extract_deals_tool\", \"merchant_id\": \"flipkart\", \"merchant_name\": \"Flipkart\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 64, \"confidence\": 0.8500000000000001, \"source\": null, \"warnings\": [], \"deals\": [{\"deal_id\": \"flipkart-1\", \"headline\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"discount\": \"50% off\", \"coupon_code\": null, \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"raw_text\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\"}], \"detected_patterns\": [\"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\"]}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"compare_db_tool\", \"success\": true, \"latency_ms\": 24, \"token_estimate\": 467, \"confidence\": 0.84, \"output_summary\": \"classification fresh=1 stale=0 missing=2 updated=0\", \"payload\": {\"tool_name\": \"compare_db_tool\", \"merchant_id\": \"flipkart\", \"merchant_name\": \"Flipkart\", \"success\": true, \"latency_ms\": 21, \"token_estimate\": 72, \"confidence\": 0.84, \"source\": null, \"warnings\": [], \"comparisons\": [{\"deal_id\": \"flipkart-1\", \"headline\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"classification\": \"Fresh\", \"reason\": \"No canonical record matched; treating as newly observed deal\", \"db_snapshot\": {}, \"extracted_snapshot\": {\"deal_id\": \"flipkart-1\", \"headline\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"discount\": \"50% off\", \"coupon_code\": null, \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.8500000000000001, \"source_section\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\", \"raw_text\": \"Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026\"}}, {\"deal_id\": \"flipkart-headphones-50\", \"headline\": \"Flat 50% off on headphones\", \"classification\": \"Missing\", \"reason\": \"Canonical deal missing from current extraction\", \"db_snapshot\": {\"deal_id\": \"flipkart-headphones-50\", \"headline\": \"Flat 50% off on headphones\", \"discount\": \"50%\", \"coupon_code\": \"SOUND50\", \"expiry\": \"2026-05-31\", \"conditions\": \"Selected models only\", \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {}}, {\"deal_id\": \"flipkart-hdfc-10\", \"headline\": \"Bank offer: 10% instant discount\", \"classification\": \"Missing\", \"reason\": \"Canonical deal missing from current extraction\", \"db_snapshot\": {\"deal_id\": \"flipkart-hdfc-10\", \"headline\": \"Bank offer: 10% instant discount\", \"discount\": \"10%\", \"coupon_code\": \"HDFC10\", \"expiry\": null, \"conditions\": \"Valid on cards\", \"deal_type\": \"bank-offer\", \"status\": \"Stale\"}, \"extracted_snapshot\": {}}], \"fresh_count\": 1, \"stale_count\": 0, \"missing_count\": 2, \"updated_count\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}"
+        ],
+        "failure_count": 1,
+        "tool_calls": 6
+      },
+      "extracted_deals": [
+        {
+          "deal_id": "flipkart-1",
+          "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+          "discount": "50% off",
+          "coupon_code": null,
+          "expiry": "2026-05-31",
+          "conditions": null,
+          "deal_type": "coupon",
+          "confidence": 0.8500000000000001,
+          "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+          "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+        }
+      ],
+      "merchant_classifications": {
+        "tool_name": "compare_db_tool",
+        "merchant_id": "flipkart",
+        "merchant_name": "Flipkart",
+        "success": true,
+        "latency_ms": 21,
+        "token_estimate": 72,
+        "confidence": 0.84,
+        "source": null,
+        "warnings": [],
+        "comparisons": [
+          {
+            "deal_id": "flipkart-1",
+            "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+            "classification": "Fresh",
+            "reason": "No canonical record matched; treating as newly observed deal",
+            "db_snapshot": {},
+            "extracted_snapshot": {
+              "deal_id": "flipkart-1",
+              "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "discount": "50% off",
+              "coupon_code": null,
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.8500000000000001,
+              "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+            }
+          },
+          {
+            "deal_id": "flipkart-headphones-50",
+            "headline": "Flat 50% off on headphones",
+            "classification": "Missing",
+            "reason": "Canonical deal missing from current extraction",
+            "db_snapshot": {
+              "deal_id": "flipkart-headphones-50",
+              "headline": "Flat 50% off on headphones",
+              "discount": "50%",
+              "coupon_code": "SOUND50",
+              "expiry": "2026-05-31",
+              "conditions": "Selected models only",
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {}
+          },
+          {
+            "deal_id": "flipkart-hdfc-10",
+            "headline": "Bank offer: 10% instant discount",
+            "classification": "Missing",
+            "reason": "Canonical deal missing from current extraction",
+            "db_snapshot": {
+              "deal_id": "flipkart-hdfc-10",
+              "headline": "Bank offer: 10% instant discount",
+              "discount": "10%",
+              "coupon_code": "HDFC10",
+              "expiry": null,
+              "conditions": "Valid on cards",
+              "deal_type": "bank-offer",
+              "status": "Stale"
+            },
+            "extracted_snapshot": {}
+          }
+        ],
+        "fresh_count": 1,
+        "stale_count": 0,
+        "missing_count": 2,
+        "updated_count": 0
+      },
+      "merchant_results": [
+        {
+          "deal_id": "flipkart-1",
+          "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+          "classification": "Fresh",
+          "reason": "No canonical record matched; treating as newly observed deal",
+          "db_snapshot": {},
+          "extracted_snapshot": {
+            "deal_id": "flipkart-1",
+            "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+            "discount": "50% off",
+            "coupon_code": null,
+            "expiry": "2026-05-31",
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.8500000000000001,
+            "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+            "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+          }
+        },
+        {
+          "deal_id": "flipkart-headphones-50",
+          "headline": "Flat 50% off on headphones",
+          "classification": "Missing",
+          "reason": "Canonical deal missing from current extraction",
+          "db_snapshot": {
+            "deal_id": "flipkart-headphones-50",
+            "headline": "Flat 50% off on headphones",
+            "discount": "50%",
+            "coupon_code": "SOUND50",
+            "expiry": "2026-05-31",
+            "conditions": "Selected models only",
+            "deal_type": "coupon",
+            "status": "Fresh"
+          },
+          "extracted_snapshot": {}
+        },
+        {
+          "deal_id": "flipkart-hdfc-10",
+          "headline": "Bank offer: 10% instant discount",
+          "classification": "Missing",
+          "reason": "Canonical deal missing from current extraction",
+          "db_snapshot": {
+            "deal_id": "flipkart-hdfc-10",
+            "headline": "Bank offer: 10% instant discount",
+            "discount": "10%",
+            "coupon_code": "HDFC10",
+            "expiry": null,
+            "conditions": "Valid on cards",
+            "deal_type": "bank-offer",
+            "status": "Stale"
+          },
+          "extracted_snapshot": {}
+        }
+      ],
+      "confidence_scores": {
+        "fetch_html_tool": 0.0,
+        "google_cache_tool": 0.76,
+        "parse_html_tool": 0.9,
+        "extract_deals_tool": 0.8500000000000001,
+        "compare_db_tool": 0.84
+      },
+      "current_observation": {
+        "tool_name": "compare_db_tool",
+        "success": true,
+        "latency_ms": 24,
+        "token_estimate": 467,
+        "confidence": 0.84,
+        "output_summary": "classification fresh=1 stale=0 missing=2 updated=0",
+        "payload": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "flipkart",
+          "merchant_name": "Flipkart",
+          "success": true,
+          "latency_ms": 21,
+          "token_estimate": 72,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "flipkart-1",
+              "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+              "classification": "Fresh",
+              "reason": "No canonical record matched; treating as newly observed deal",
+              "db_snapshot": {},
+              "extracted_snapshot": {
+                "deal_id": "flipkart-1",
+                "headline": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "discount": "50% off",
+                "coupon_code": null,
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.8500000000000001,
+                "source_section": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026",
+                "raw_text": "Flipkart cache: Flat 50% off on headphones | SOUND50 | Expires 31 May 2026"
+              }
+            },
+            {
+              "deal_id": "flipkart-headphones-50",
+              "headline": "Flat 50% off on headphones",
+              "classification": "Missing",
+              "reason": "Canonical deal missing from current extraction",
+              "db_snapshot": {
+                "deal_id": "flipkart-headphones-50",
+                "headline": "Flat 50% off on headphones",
+                "discount": "50%",
+                "coupon_code": "SOUND50",
+                "expiry": "2026-05-31",
+                "conditions": "Selected models only",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {}
+            },
+            {
+              "deal_id": "flipkart-hdfc-10",
+              "headline": "Bank offer: 10% instant discount",
+              "classification": "Missing",
+              "reason": "Canonical deal missing from current extraction",
+              "db_snapshot": {
+                "deal_id": "flipkart-hdfc-10",
+                "headline": "Bank offer: 10% instant discount",
+                "discount": "10%",
+                "coupon_code": "HDFC10",
+                "expiry": null,
+                "conditions": "Valid on cards",
+                "deal_type": "bank-offer",
+                "status": "Stale"
+              },
+              "extracted_snapshot": {}
+            }
+          ],
+          "fresh_count": 1,
+          "stale_count": 0,
+          "missing_count": 2,
+          "updated_count": 0
+        },
+        "retry_count": 0,
+        "failure_kind": null,
+        "recovery_signal": null
+      }
+    }
+  ]
+}

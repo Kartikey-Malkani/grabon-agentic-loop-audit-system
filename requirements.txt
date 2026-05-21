@@ -1,0 +1,10 @@
+pydantic==2.7.4
+pydantic-core==2.18.4
+rich==15.0.0
+httpx==0.28.1
+beautifulsoup4==4.14.3
+tenacity==9.1.4
+typing-extensions==4.15.0
+# Optional model clients are moved to requirements-models.txt to avoid
+# dependency conflicts with core runtime pydantic pin. Install only if you
+# need model clients and are OK upgrading pydantic.

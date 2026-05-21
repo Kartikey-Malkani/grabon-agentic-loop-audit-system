@@ -1,0 +1,253 @@
+{
+  "scenario_id": "impossible-invalid-merchant",
+  "category": "impossible",
+  "description": "Completely invalid merchant fixture.",
+  "seed": 21,
+  "merchants": [
+    [
+      "invalid-merchant",
+      "Invalid Merchant"
+    ]
+  ],
+  "notes": "",
+  "states": [
+    {
+      "run_id": "4e8488ef-1cad-4e69-8585-f10e12f9c517",
+      "merchant_id": "invalid-merchant",
+      "merchant_name": "Invalid Merchant",
+      "current_phase": "HALT",
+      "current_action": {
+        "tool_name": "fetch_html_tool",
+        "arguments": {
+          "merchant_id": "invalid-merchant",
+          "merchant_name": "Invalid Merchant",
+          "step_index": 1,
+          "fallback_from": null,
+          "retry_count": 0,
+          "url": "https://example.com/invalid-merchant"
+        },
+        "timeout_seconds": 30.0,
+        "retry_policy": {
+          "max_attempts": 3,
+          "initial_backoff_seconds": 0.5,
+          "max_backoff_seconds": 8.0,
+          "jitter_ratio": 0.2,
+          "retry_on": [
+            "TRANSIENT"
+          ]
+        },
+        "expected_output": "fetch_html_tool structured output"
+      },
+      "objective": "Audit merchant deal pages and classify deal state",
+      "plan": [
+        "fetch_html_tool"
+      ],
+      "observations": [
+        "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 2, \"token_estimate\": 38, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"fetch_html_tool failed unexpectedly\", \"details\": {\"tool_name\": \"fetch_html_tool\", \"cause\": \"\\\"Unknown merchant fixture 'invalid-merchant'\\\"\"}}, \"retry_count\": 0, \"failure_kind\": \"FATAL\", \"recovery_signal\": null}"
+      ],
+      "completed_actions": [],
+      "failed_tools": [
+        "fetch_html_tool"
+      ],
+      "retry_counts": {
+        "fetch_html_tool": 1
+      },
+      "fallback_history": [],
+      "reasoning_trace": [
+        "plan::fetch_html_tool",
+        "failure[FATAL]::fetch_html_tool::fetch_html_tool failed unexpectedly",
+        "observe::fetch_html_tool::False"
+      ],
+      "decisions": [
+        {
+          "decision": "HALT",
+          "next_phase": "HALT",
+          "rationale": "fatal failure on fetch_html_tool",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": true,
+          "fallback_tool": null
+        }
+      ],
+      "tool_history": [
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:15.977034+00:00",
+          "finished_at": "2026-05-21 10:08:15.977034+00:00",
+          "success": false,
+          "latency_ms": null,
+          "attempt": 1,
+          "error": "fetch_html_tool failed unexpectedly",
+          "input_payload": {
+            "merchant_id": "invalid-merchant",
+            "merchant_name": "Invalid Merchant",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/invalid-merchant"
+          },
+          "output_payload": null
+        },
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:15.977034+00:00",
+          "finished_at": "2026-05-21 10:08:15.977034+00:00",
+          "success": false,
+          "latency_ms": 2,
+          "attempt": 1,
+          "error": "fetch_html_tool failed unexpectedly",
+          "input_payload": {
+            "merchant_id": "invalid-merchant",
+            "merchant_name": "Invalid Merchant",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/invalid-merchant"
+          },
+          "output_payload": {
+            "tool_name": "fetch_html_tool",
+            "success": false,
+            "latency_ms": 2,
+            "token_estimate": 38,
+            "confidence": 0.0,
+            "output_summary": "fetched html length=0",
+            "payload": {
+              "error": "fetch_html_tool failed unexpectedly",
+              "details": {
+                "tool_name": "fetch_html_tool",
+                "cause": "\"Unknown merchant fixture 'invalid-merchant'\""
+              }
+            },
+            "retry_count": 0,
+            "failure_kind": "FATAL",
+            "recovery_signal": null
+          }
+        }
+      ],
+      "tool_outputs": {
+        "fetch_html_tool": {
+          "error": "fetch_html_tool failed unexpectedly",
+          "details": {
+            "tool_name": "fetch_html_tool",
+            "cause": "\"Unknown merchant fixture 'invalid-merchant'\""
+          }
+        }
+      },
+      "step_history": [
+        {
+          "step_index": 1,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:16.030958+00:00",
+          "finished_at": "2026-05-21 10:08:16.030958+00:00",
+          "latency_ms": 120,
+          "token_estimate": 0,
+          "decision": "HALT",
+          "action": {
+            "tool_name": "fetch_html_tool",
+            "arguments": {
+              "merchant_id": "invalid-merchant",
+              "merchant_name": "Invalid Merchant",
+              "step_index": 1,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/invalid-merchant"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 3,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "fetch_html_tool structured output"
+          },
+          "note": "fatal failure on fetch_html_tool"
+        }
+      ],
+      "failure_count": 1,
+      "budget_usage": {
+        "token_estimate": 0,
+        "tool_calls": 1,
+        "failures": 1,
+        "iterations": 1,
+        "runtime_seconds": 0.1938170000212267
+      },
+      "started_at": "2026-05-21 10:08:15.889517+00:00",
+      "last_updated_at": "2026-05-21 10:08:16.082659+00:00",
+      "budget": {
+        "max_tokens": 25000,
+        "max_tool_calls": 2,
+        "max_runtime_seconds": 10.0,
+        "max_failures": 2,
+        "max_iterations": 2
+      },
+      "finished": true,
+      "halted": true,
+      "halt_reason": "fatal failure on fetch_html_tool",
+      "final_summary": {
+        "merchant_id": "invalid-merchant",
+        "merchant_name": "Invalid Merchant",
+        "halted": true,
+        "halt_reason": "fatal failure on fetch_html_tool",
+        "completed_actions": [],
+        "failed_tools": [
+          "fetch_html_tool"
+        ],
+        "retry_counts": {
+          "fetch_html_tool": 1
+        },
+        "fallback_history": [],
+        "confidence_scores": {
+          "fetch_html_tool": 0.0
+        },
+        "extracted_deals": [],
+        "merchant_classifications": {},
+        "merchant_results": [],
+        "tool_calls": 2,
+        "failures": 1
+      },
+      "current_merchant": "Invalid Merchant",
+      "partial_report": {
+        "merchant_id": "invalid-merchant",
+        "merchant_name": "Invalid Merchant",
+        "reason": "fatal failure on fetch_html_tool",
+        "completed_actions": [],
+        "failed_tools": [
+          "fetch_html_tool"
+        ],
+        "observations": [
+          "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 2, \"token_estimate\": 38, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"fetch_html_tool failed unexpectedly\", \"details\": {\"tool_name\": \"fetch_html_tool\", \"cause\": \"\\\"Unknown merchant fixture 'invalid-merchant'\\\"\"}}, \"retry_count\": 0, \"failure_kind\": \"FATAL\", \"recovery_signal\": null}"
+        ],
+        "failure_count": 1,
+        "tool_calls": 2
+      },
+      "extracted_deals": [],
+      "merchant_classifications": {},
+      "merchant_results": [],
+      "confidence_scores": {
+        "fetch_html_tool": 0.0
+      },
+      "current_observation": {
+        "tool_name": "fetch_html_tool",
+        "success": false,
+        "latency_ms": 2,
+        "token_estimate": 38,
+        "confidence": 0.0,
+        "output_summary": "fetched html length=0",
+        "payload": {
+          "error": "fetch_html_tool failed unexpectedly",
+          "details": {
+            "tool_name": "fetch_html_tool",
+            "cause": "\"Unknown merchant fixture 'invalid-merchant'\""
+          }
+        },
+        "retry_count": 0,
+        "failure_kind": "FATAL",
+        "recovery_signal": null
+      }
+    }
+  ]
+}

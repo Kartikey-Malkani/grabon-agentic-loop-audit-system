@@ -1,0 +1,1536 @@
+{
+  "scenario_id": "happy-stale-detection",
+  "category": "happy_path",
+  "description": "Detect stale deals on Amazon and Flipkart-style content.",
+  "seed": 14,
+  "merchants": [
+    [
+      "amazon",
+      "Amazon"
+    ]
+  ],
+  "notes": "",
+  "states": [
+    {
+      "run_id": "d66d023d-609c-4378-9a32-1df15d27b543",
+      "merchant_id": "amazon",
+      "merchant_name": "Amazon",
+      "current_phase": "HALT",
+      "current_action": {
+        "tool_name": "compare_db_tool",
+        "arguments": {
+          "merchant_id": "amazon",
+          "merchant_name": "Amazon",
+          "step_index": 4,
+          "fallback_from": null,
+          "retry_count": 0,
+          "extracted_deals": [
+            {
+              "deal_id": "amazon-1",
+              "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "discount": "30% off",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.98,
+              "source_section": "Deal of the Day",
+              "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            },
+            {
+              "deal_id": "amazon-2",
+              "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "discount": "30% off",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.98,
+              "source_section": "Deal of the Day",
+              "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+            },
+            {
+              "deal_id": "amazon-3",
+              "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "discount": "15%",
+              "coupon_code": "KINDLE15",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.9000000000000001,
+              "source_section": "Deal of the Day",
+              "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            }
+          ]
+        },
+        "timeout_seconds": 30.0,
+        "retry_policy": {
+          "max_attempts": 2,
+          "initial_backoff_seconds": 0.5,
+          "max_backoff_seconds": 8.0,
+          "jitter_ratio": 0.2,
+          "retry_on": [
+            "TRANSIENT"
+          ]
+        },
+        "expected_output": "compare_db_tool structured output"
+      },
+      "objective": "Audit merchant deal pages and classify deal state",
+      "plan": [
+        "fetch_html_tool",
+        "parse_html_tool",
+        "extract_deals_tool",
+        "compare_db_tool"
+      ],
+      "observations": [
+        "{\"tool_name\": \"fetch_html_tool\", \"success\": true, \"latency_ms\": 157, \"token_estimate\": 206, \"confidence\": 0.98, \"output_summary\": \"fetched html length=504\", \"payload\": {\"tool_name\": \"fetch_html_tool\", \"merchant_id\": \"amazon\", \"merchant_name\": \"Amazon\", \"success\": true, \"latency_ms\": 153, \"token_estimate\": 168, \"confidence\": 0.98, \"source\": \"origin\", \"warnings\": [], \"html\": \"\\n    <html><body>\\n      <section id=\\\"deal-of-day\\\"><h2>Deal of the Day</h2>\\n        <div class=\\\"deal-card\\\"><span class=\\\"headline\\\">Flat 30% off on Echo devices</span>\\n        <span class=\\\"coupon\\\">Use code ECHO30</span><span class=\\\"expiry\\\">Valid till 31 May 2026</span></div>\\n        <div class=\\\"deal-card stale\\\"><span class=\\\"headline\\\">Save 15% on Kindle</span>\\n        <span class=\\\"coupon\\\">Use code KINDLE15</span><span class=\\\"expiry\\\">Expired on 12 May 2026</span></div>\\n      </section></body></html>\\n    \", \"final_url\": \"https://example.com/amazon\", \"status_code\": 200, \"content_length\": 504}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"parse_html_tool\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 300, \"confidence\": 0.9, \"output_summary\": \"parsed sections=3 malformed=0\", \"payload\": {\"tool_name\": \"parse_html_tool\", \"merchant_id\": \"amazon\", \"merchant_name\": \"Amazon\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 126, \"confidence\": 0.9, \"source\": null, \"warnings\": [], \"title\": \"Amazon\", \"meta_description\": \"\", \"sections\": [{\"heading\": \"Deal of the Day\", \"text\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"tag\": \"section\", \"attributes\": {\"id\": \"deal-of-day\"}}, {\"heading\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"text\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"tag\": \"div\", \"attributes\": {}}, {\"heading\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"text\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"tag\": \"div\", \"attributes\": {}}], \"structured_text\": [\"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"], \"links\": [], \"malformed_nodes\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"extract_deals_tool\", \"success\": true, \"latency_ms\": 9, \"token_estimate\": 419, \"confidence\": 0.98, \"output_summary\": \"extracted deals=3\", \"payload\": {\"tool_name\": \"extract_deals_tool\", \"merchant_id\": \"amazon\", \"merchant_name\": \"Amazon\", \"success\": true, \"latency_ms\": 6, \"token_estimate\": 126, \"confidence\": 0.98, \"source\": null, \"warnings\": [], \"deals\": [{\"deal_id\": \"amazon-1\", \"headline\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"discount\": \"30% off\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.98, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"}, {\"deal_id\": \"amazon-2\", \"headline\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"discount\": \"30% off\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.98, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\"}, {\"deal_id\": \"amazon-3\", \"headline\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"discount\": \"15%\", \"coupon_code\": \"KINDLE15\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.9000000000000001, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"}], \"detected_patterns\": [\"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2\", \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"]}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+        "{\"tool_name\": \"compare_db_tool\", \"success\": true, \"latency_ms\": 26, \"token_estimate\": 727, \"confidence\": 0.84, \"output_summary\": \"classification fresh=0 stale=1 missing=0 updated=2\", \"payload\": {\"tool_name\": \"compare_db_tool\", \"merchant_id\": \"amazon\", \"merchant_name\": \"Amazon\", \"success\": true, \"latency_ms\": 23, \"token_estimate\": 72, \"confidence\": 0.84, \"source\": null, \"warnings\": [], \"comparisons\": [{\"deal_id\": \"amazon-1\", \"headline\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"classification\": \"Updated\", \"reason\": \"Discount differs from mock DB\", \"db_snapshot\": {\"deal_id\": \"amazon-echo-30\", \"headline\": \"Flat 30% off on Echo devices\", \"discount\": \"30%\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": \"Prime members only\", \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {\"deal_id\": \"amazon-1\", \"headline\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"discount\": \"30% off\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.98, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"}}, {\"deal_id\": \"amazon-2\", \"headline\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"classification\": \"Updated\", \"reason\": \"Discount differs from mock DB\", \"db_snapshot\": {\"deal_id\": \"amazon-echo-30\", \"headline\": \"Flat 30% off on Echo devices\", \"discount\": \"30%\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": \"Prime members only\", \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {\"deal_id\": \"amazon-2\", \"headline\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"discount\": \"30% off\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.98, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\"}}, {\"deal_id\": \"amazon-3\", \"headline\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"classification\": \"Stale\", \"reason\": \"Canonical record is marked stale in mock DB\", \"db_snapshot\": {\"deal_id\": \"amazon-kindle-15\", \"headline\": \"Save 15% on Kindle\", \"discount\": \"15%\", \"coupon_code\": \"KINDLE15\", \"expiry\": \"2026-05-12\", \"conditions\": \"Expired inventory cleanup\", \"deal_type\": \"coupon\", \"status\": \"Stale\"}, \"extracted_snapshot\": {\"deal_id\": \"amazon-3\", \"headline\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"discount\": \"15%\", \"coupon_code\": \"KINDLE15\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.9000000000000001, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"}}], \"fresh_count\": 0, \"stale_count\": 1, \"missing_count\": 0, \"updated_count\": 2}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}"
+      ],
+      "completed_actions": [
+        "fetch_html_tool",
+        "parse_html_tool",
+        "extract_deals_tool",
+        "compare_db_tool"
+      ],
+      "failed_tools": [],
+      "retry_counts": {},
+      "fallback_history": [],
+      "reasoning_trace": [
+        "plan::fetch_html_tool",
+        "observe::fetch_html_tool::True",
+        "plan::parse_html_tool",
+        "observe::parse_html_tool::True",
+        "plan::extract_deals_tool",
+        "observe::extract_deals_tool::True",
+        "plan::compare_db_tool",
+        "observe::compare_db_tool::True"
+      ],
+      "decisions": [
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "fetch_html_tool succeeded; advancing pipeline",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "continue planning with latest observations",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "CONTINUE",
+          "next_phase": "PLAN",
+          "rationale": "extracted 3 deals; moving to comparison",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        },
+        {
+          "decision": "HALT",
+          "next_phase": "HALT",
+          "rationale": "deal classification completed from compare_db_tool",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": true,
+          "fallback_tool": null
+        }
+      ],
+      "tool_history": [
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:06.832107+00:00",
+          "finished_at": "2026-05-21 10:08:06.832107+00:00",
+          "success": true,
+          "latency_ms": 157,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "amazon",
+            "merchant_name": "Amazon",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/amazon"
+          },
+          "output_payload": {
+            "tool_name": "fetch_html_tool",
+            "merchant_id": "amazon",
+            "merchant_name": "Amazon",
+            "success": true,
+            "latency_ms": 153,
+            "token_estimate": 168,
+            "confidence": 0.98,
+            "source": "origin",
+            "warnings": [],
+            "html": "\n    <html><body>\n      <section id=\"deal-of-day\"><h2>Deal of the Day</h2>\n        <div class=\"deal-card\"><span class=\"headline\">Flat 30% off on Echo devices</span>\n        <span class=\"coupon\">Use code ECHO30</span><span class=\"expiry\">Valid till 31 May 2026</span></div>\n        <div class=\"deal-card stale\"><span class=\"headline\">Save 15% on Kindle</span>\n        <span class=\"coupon\">Use code KINDLE15</span><span class=\"expiry\">Expired on 12 May 2026</span></div>\n      </section></body></html>\n    ",
+            "final_url": "https://example.com/amazon",
+            "status_code": 200,
+            "content_length": 504
+          }
+        },
+        {
+          "tool_name": "parse_html_tool",
+          "started_at": "2026-05-21 10:08:06.978575+00:00",
+          "finished_at": "2026-05-21 10:08:06.978575+00:00",
+          "success": true,
+          "latency_ms": 3,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "amazon",
+            "merchant_name": "Amazon",
+            "step_index": 2,
+            "fallback_from": null,
+            "retry_count": 0,
+            "html": "\n    <html><body>\n      <section id=\"deal-of-day\"><h2>Deal of the Day</h2>\n        <div class=\"deal-card\"><span class=\"headline\">Flat 30% off on Echo devices</span>\n        <span class=\"coupon\">Use code ECHO30</span><span class=\"expiry\">Valid till 31 May 2026</span></div>\n        <div class=\"deal-card stale\"><span class=\"headline\">Save 15% on Kindle</span>\n        <span class=\"coupon\">Use code KINDLE15</span><span class=\"expiry\">Expired on 12 May 2026</span></div>\n      </section></body></html>\n    "
+          },
+          "output_payload": {
+            "tool_name": "parse_html_tool",
+            "merchant_id": "amazon",
+            "merchant_name": "Amazon",
+            "success": true,
+            "latency_ms": 2,
+            "token_estimate": 126,
+            "confidence": 0.9,
+            "source": null,
+            "warnings": [],
+            "title": "Amazon",
+            "meta_description": "",
+            "sections": [
+              {
+                "heading": "Deal of the Day",
+                "text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "tag": "section",
+                "attributes": {
+                  "id": "deal-of-day"
+                }
+              },
+              {
+                "heading": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "tag": "div",
+                "attributes": {}
+              },
+              {
+                "heading": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "tag": "div",
+                "attributes": {}
+              }
+            ],
+            "structured_text": [
+              "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            ],
+            "links": [],
+            "malformed_nodes": 0
+          }
+        },
+        {
+          "tool_name": "extract_deals_tool",
+          "started_at": "2026-05-21 10:08:07.151344+00:00",
+          "finished_at": "2026-05-21 10:08:07.151344+00:00",
+          "success": true,
+          "latency_ms": 9,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "amazon",
+            "merchant_name": "Amazon",
+            "step_index": 3,
+            "fallback_from": null,
+            "retry_count": 0,
+            "html": "\n    <html><body>\n      <section id=\"deal-of-day\"><h2>Deal of the Day</h2>\n        <div class=\"deal-card\"><span class=\"headline\">Flat 30% off on Echo devices</span>\n        <span class=\"coupon\">Use code ECHO30</span><span class=\"expiry\">Valid till 31 May 2026</span></div>\n        <div class=\"deal-card stale\"><span class=\"headline\">Save 15% on Kindle</span>\n        <span class=\"coupon\">Use code KINDLE15</span><span class=\"expiry\">Expired on 12 May 2026</span></div>\n      </section></body></html>\n    ",
+            "sections": [
+              {
+                "heading": "Deal of the Day",
+                "text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "tag": "section",
+                "attributes": {
+                  "id": "deal-of-day"
+                }
+              },
+              {
+                "heading": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "tag": "div",
+                "attributes": {}
+              },
+              {
+                "heading": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "tag": "div",
+                "attributes": {}
+              }
+            ],
+            "structured_text": [
+              "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            ]
+          },
+          "output_payload": {
+            "tool_name": "extract_deals_tool",
+            "merchant_id": "amazon",
+            "merchant_name": "Amazon",
+            "success": true,
+            "latency_ms": 6,
+            "token_estimate": 126,
+            "confidence": 0.98,
+            "source": null,
+            "warnings": [],
+            "deals": [
+              {
+                "deal_id": "amazon-1",
+                "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "discount": "30% off",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.98,
+                "source_section": "Deal of the Day",
+                "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              },
+              {
+                "deal_id": "amazon-2",
+                "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "discount": "30% off",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.98,
+                "source_section": "Deal of the Day",
+                "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+              },
+              {
+                "deal_id": "amazon-3",
+                "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "discount": "15%",
+                "coupon_code": "KINDLE15",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.9000000000000001,
+                "source_section": "Deal of the Day",
+                "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              }
+            ],
+            "detected_patterns": [
+              "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2",
+              "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            ]
+          }
+        },
+        {
+          "tool_name": "compare_db_tool",
+          "started_at": "2026-05-21 10:08:07.292221+00:00",
+          "finished_at": "2026-05-21 10:08:07.292221+00:00",
+          "success": true,
+          "latency_ms": 26,
+          "attempt": 1,
+          "error": null,
+          "input_payload": {
+            "merchant_id": "amazon",
+            "merchant_name": "Amazon",
+            "step_index": 4,
+            "fallback_from": null,
+            "retry_count": 0,
+            "extracted_deals": [
+              {
+                "deal_id": "amazon-1",
+                "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "discount": "30% off",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.98,
+                "source_section": "Deal of the Day",
+                "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              },
+              {
+                "deal_id": "amazon-2",
+                "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "discount": "30% off",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.98,
+                "source_section": "Deal of the Day",
+                "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+              },
+              {
+                "deal_id": "amazon-3",
+                "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "discount": "15%",
+                "coupon_code": "KINDLE15",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.9000000000000001,
+                "source_section": "Deal of the Day",
+                "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              }
+            ]
+          },
+          "output_payload": {
+            "tool_name": "compare_db_tool",
+            "merchant_id": "amazon",
+            "merchant_name": "Amazon",
+            "success": true,
+            "latency_ms": 23,
+            "token_estimate": 72,
+            "confidence": 0.84,
+            "source": null,
+            "warnings": [],
+            "comparisons": [
+              {
+                "deal_id": "amazon-1",
+                "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "classification": "Updated",
+                "reason": "Discount differs from mock DB",
+                "db_snapshot": {
+                  "deal_id": "amazon-echo-30",
+                  "headline": "Flat 30% off on Echo devices",
+                  "discount": "30%",
+                  "coupon_code": "ECHO30",
+                  "expiry": "2026-05-31",
+                  "conditions": "Prime members only",
+                  "deal_type": "coupon",
+                  "status": "Fresh"
+                },
+                "extracted_snapshot": {
+                  "deal_id": "amazon-1",
+                  "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                  "discount": "30% off",
+                  "coupon_code": "ECHO30",
+                  "expiry": "2026-05-31",
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.98,
+                  "source_section": "Deal of the Day",
+                  "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+                }
+              },
+              {
+                "deal_id": "amazon-2",
+                "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "classification": "Updated",
+                "reason": "Discount differs from mock DB",
+                "db_snapshot": {
+                  "deal_id": "amazon-echo-30",
+                  "headline": "Flat 30% off on Echo devices",
+                  "discount": "30%",
+                  "coupon_code": "ECHO30",
+                  "expiry": "2026-05-31",
+                  "conditions": "Prime members only",
+                  "deal_type": "coupon",
+                  "status": "Fresh"
+                },
+                "extracted_snapshot": {
+                  "deal_id": "amazon-2",
+                  "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                  "discount": "30% off",
+                  "coupon_code": "ECHO30",
+                  "expiry": "2026-05-31",
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.98,
+                  "source_section": "Deal of the Day",
+                  "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+                }
+              },
+              {
+                "deal_id": "amazon-3",
+                "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "classification": "Stale",
+                "reason": "Canonical record is marked stale in mock DB",
+                "db_snapshot": {
+                  "deal_id": "amazon-kindle-15",
+                  "headline": "Save 15% on Kindle",
+                  "discount": "15%",
+                  "coupon_code": "KINDLE15",
+                  "expiry": "2026-05-12",
+                  "conditions": "Expired inventory cleanup",
+                  "deal_type": "coupon",
+                  "status": "Stale"
+                },
+                "extracted_snapshot": {
+                  "deal_id": "amazon-3",
+                  "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                  "discount": "15%",
+                  "coupon_code": "KINDLE15",
+                  "expiry": null,
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.9000000000000001,
+                  "source_section": "Deal of the Day",
+                  "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+                }
+              }
+            ],
+            "fresh_count": 0,
+            "stale_count": 1,
+            "missing_count": 0,
+            "updated_count": 2
+          }
+        }
+      ],
+      "tool_outputs": {
+        "fetch_html_tool": {
+          "tool_name": "fetch_html_tool",
+          "merchant_id": "amazon",
+          "merchant_name": "Amazon",
+          "success": true,
+          "latency_ms": 153,
+          "token_estimate": 168,
+          "confidence": 0.98,
+          "source": "origin",
+          "warnings": [],
+          "html": "\n    <html><body>\n      <section id=\"deal-of-day\"><h2>Deal of the Day</h2>\n        <div class=\"deal-card\"><span class=\"headline\">Flat 30% off on Echo devices</span>\n        <span class=\"coupon\">Use code ECHO30</span><span class=\"expiry\">Valid till 31 May 2026</span></div>\n        <div class=\"deal-card stale\"><span class=\"headline\">Save 15% on Kindle</span>\n        <span class=\"coupon\">Use code KINDLE15</span><span class=\"expiry\">Expired on 12 May 2026</span></div>\n      </section></body></html>\n    ",
+          "final_url": "https://example.com/amazon",
+          "status_code": 200,
+          "content_length": 504
+        },
+        "parse_html_tool": {
+          "tool_name": "parse_html_tool",
+          "merchant_id": "amazon",
+          "merchant_name": "Amazon",
+          "success": true,
+          "latency_ms": 2,
+          "token_estimate": 126,
+          "confidence": 0.9,
+          "source": null,
+          "warnings": [],
+          "title": "Amazon",
+          "meta_description": "",
+          "sections": [
+            {
+              "heading": "Deal of the Day",
+              "text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "tag": "section",
+              "attributes": {
+                "id": "deal-of-day"
+              }
+            },
+            {
+              "heading": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "tag": "div",
+              "attributes": {}
+            },
+            {
+              "heading": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "tag": "div",
+              "attributes": {}
+            }
+          ],
+          "structured_text": [
+            "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+            "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+            "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+          ],
+          "links": [],
+          "malformed_nodes": 0
+        },
+        "extract_deals_tool": {
+          "tool_name": "extract_deals_tool",
+          "merchant_id": "amazon",
+          "merchant_name": "Amazon",
+          "success": true,
+          "latency_ms": 6,
+          "token_estimate": 126,
+          "confidence": 0.98,
+          "source": null,
+          "warnings": [],
+          "deals": [
+            {
+              "deal_id": "amazon-1",
+              "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "discount": "30% off",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.98,
+              "source_section": "Deal of the Day",
+              "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            },
+            {
+              "deal_id": "amazon-2",
+              "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "discount": "30% off",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.98,
+              "source_section": "Deal of the Day",
+              "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+            },
+            {
+              "deal_id": "amazon-3",
+              "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "discount": "15%",
+              "coupon_code": "KINDLE15",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.9000000000000001,
+              "source_section": "Deal of the Day",
+              "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            }
+          ],
+          "detected_patterns": [
+            "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2",
+            "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+            "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+          ]
+        },
+        "compare_db_tool": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "amazon",
+          "merchant_name": "Amazon",
+          "success": true,
+          "latency_ms": 23,
+          "token_estimate": 72,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "amazon-1",
+              "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "classification": "Updated",
+              "reason": "Discount differs from mock DB",
+              "db_snapshot": {
+                "deal_id": "amazon-echo-30",
+                "headline": "Flat 30% off on Echo devices",
+                "discount": "30%",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": "Prime members only",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "amazon-1",
+                "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "discount": "30% off",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.98,
+                "source_section": "Deal of the Day",
+                "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              }
+            },
+            {
+              "deal_id": "amazon-2",
+              "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "classification": "Updated",
+              "reason": "Discount differs from mock DB",
+              "db_snapshot": {
+                "deal_id": "amazon-echo-30",
+                "headline": "Flat 30% off on Echo devices",
+                "discount": "30%",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": "Prime members only",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "amazon-2",
+                "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "discount": "30% off",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.98,
+                "source_section": "Deal of the Day",
+                "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+              }
+            },
+            {
+              "deal_id": "amazon-3",
+              "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "classification": "Stale",
+              "reason": "Canonical record is marked stale in mock DB",
+              "db_snapshot": {
+                "deal_id": "amazon-kindle-15",
+                "headline": "Save 15% on Kindle",
+                "discount": "15%",
+                "coupon_code": "KINDLE15",
+                "expiry": "2026-05-12",
+                "conditions": "Expired inventory cleanup",
+                "deal_type": "coupon",
+                "status": "Stale"
+              },
+              "extracted_snapshot": {
+                "deal_id": "amazon-3",
+                "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "discount": "15%",
+                "coupon_code": "KINDLE15",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.9000000000000001,
+                "source_section": "Deal of the Day",
+                "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              }
+            }
+          ],
+          "fresh_count": 0,
+          "stale_count": 1,
+          "missing_count": 0,
+          "updated_count": 2
+        }
+      },
+      "step_history": [
+        {
+          "step_index": 1,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:06.873213+00:00",
+          "finished_at": "2026-05-21 10:08:06.873213+00:00",
+          "latency_ms": 240,
+          "token_estimate": 168,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "fetch_html_tool",
+            "arguments": {
+              "merchant_id": "amazon",
+              "merchant_name": "Amazon",
+              "step_index": 1,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/amazon"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 3,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "fetch_html_tool structured output"
+          },
+          "note": "fetch_html_tool succeeded; advancing pipeline"
+        },
+        {
+          "step_index": 2,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:07.025871+00:00",
+          "finished_at": "2026-05-21 10:08:07.025871+00:00",
+          "latency_ms": 132,
+          "token_estimate": 294,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "parse_html_tool",
+            "arguments": {
+              "merchant_id": "amazon",
+              "merchant_name": "Amazon",
+              "step_index": 2,
+              "fallback_from": null,
+              "retry_count": 0,
+              "html": "\n    <html><body>\n      <section id=\"deal-of-day\"><h2>Deal of the Day</h2>\n        <div class=\"deal-card\"><span class=\"headline\">Flat 30% off on Echo devices</span>\n        <span class=\"coupon\">Use code ECHO30</span><span class=\"expiry\">Valid till 31 May 2026</span></div>\n        <div class=\"deal-card stale\"><span class=\"headline\">Save 15% on Kindle</span>\n        <span class=\"coupon\">Use code KINDLE15</span><span class=\"expiry\">Expired on 12 May 2026</span></div>\n      </section></body></html>\n    "
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "parse_html_tool structured output"
+          },
+          "note": "continue planning with latest observations"
+        },
+        {
+          "step_index": 3,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:07.198206+00:00",
+          "finished_at": "2026-05-21 10:08:07.198206+00:00",
+          "latency_ms": 151,
+          "token_estimate": 420,
+          "decision": "CONTINUE",
+          "action": {
+            "tool_name": "extract_deals_tool",
+            "arguments": {
+              "merchant_id": "amazon",
+              "merchant_name": "Amazon",
+              "step_index": 3,
+              "fallback_from": null,
+              "retry_count": 0,
+              "html": "\n    <html><body>\n      <section id=\"deal-of-day\"><h2>Deal of the Day</h2>\n        <div class=\"deal-card\"><span class=\"headline\">Flat 30% off on Echo devices</span>\n        <span class=\"coupon\">Use code ECHO30</span><span class=\"expiry\">Valid till 31 May 2026</span></div>\n        <div class=\"deal-card stale\"><span class=\"headline\">Save 15% on Kindle</span>\n        <span class=\"coupon\">Use code KINDLE15</span><span class=\"expiry\">Expired on 12 May 2026</span></div>\n      </section></body></html>\n    ",
+              "sections": [
+                {
+                  "heading": "Deal of the Day",
+                  "text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                  "tag": "section",
+                  "attributes": {
+                    "id": "deal-of-day"
+                  }
+                },
+                {
+                  "heading": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                  "text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                  "tag": "div",
+                  "attributes": {}
+                },
+                {
+                  "heading": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                  "text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                  "tag": "div",
+                  "attributes": {}
+                }
+              ],
+              "structured_text": [
+                "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              ]
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "extract_deals_tool structured output"
+          },
+          "note": "extracted 3 deals; moving to comparison"
+        },
+        {
+          "step_index": 4,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:07.361291+00:00",
+          "finished_at": "2026-05-21 10:08:07.361291+00:00",
+          "latency_ms": 136,
+          "token_estimate": 492,
+          "decision": "HALT",
+          "action": {
+            "tool_name": "compare_db_tool",
+            "arguments": {
+              "merchant_id": "amazon",
+              "merchant_name": "Amazon",
+              "step_index": 4,
+              "fallback_from": null,
+              "retry_count": 0,
+              "extracted_deals": [
+                {
+                  "deal_id": "amazon-1",
+                  "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                  "discount": "30% off",
+                  "coupon_code": "ECHO30",
+                  "expiry": "2026-05-31",
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.98,
+                  "source_section": "Deal of the Day",
+                  "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+                },
+                {
+                  "deal_id": "amazon-2",
+                  "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                  "discount": "30% off",
+                  "coupon_code": "ECHO30",
+                  "expiry": "2026-05-31",
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.98,
+                  "source_section": "Deal of the Day",
+                  "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+                },
+                {
+                  "deal_id": "amazon-3",
+                  "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                  "discount": "15%",
+                  "coupon_code": "KINDLE15",
+                  "expiry": null,
+                  "conditions": null,
+                  "deal_type": "coupon",
+                  "confidence": 0.9000000000000001,
+                  "source_section": "Deal of the Day",
+                  "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+                }
+              ]
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "compare_db_tool structured output"
+          },
+          "note": "deal classification completed from compare_db_tool"
+        }
+      ],
+      "failure_count": 0,
+      "budget_usage": {
+        "token_estimate": 492,
+        "tool_calls": 4,
+        "failures": 0,
+        "iterations": 4,
+        "runtime_seconds": 0.8416846000473015
+      },
+      "started_at": "2026-05-21 10:08:06.595834+00:00",
+      "last_updated_at": "2026-05-21 10:08:07.437591+00:00",
+      "budget": {
+        "max_tokens": 25000,
+        "max_tool_calls": 25,
+        "max_runtime_seconds": 180.0,
+        "max_failures": 5,
+        "max_iterations": 50
+      },
+      "finished": true,
+      "halted": true,
+      "halt_reason": "deal classification completed from compare_db_tool",
+      "final_summary": {
+        "merchant_id": "amazon",
+        "merchant_name": "Amazon",
+        "halted": true,
+        "halt_reason": "deal classification completed from compare_db_tool",
+        "completed_actions": [
+          "fetch_html_tool",
+          "parse_html_tool",
+          "extract_deals_tool",
+          "compare_db_tool"
+        ],
+        "failed_tools": [],
+        "retry_counts": {},
+        "fallback_history": [],
+        "confidence_scores": {
+          "fetch_html_tool": 0.98,
+          "parse_html_tool": 0.9,
+          "extract_deals_tool": 0.98,
+          "compare_db_tool": 0.84
+        },
+        "extracted_deals": [
+          {
+            "deal_id": "amazon-1",
+            "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+            "discount": "30% off",
+            "coupon_code": "ECHO30",
+            "expiry": "2026-05-31",
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.98,
+            "source_section": "Deal of the Day",
+            "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+          },
+          {
+            "deal_id": "amazon-2",
+            "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+            "discount": "30% off",
+            "coupon_code": "ECHO30",
+            "expiry": "2026-05-31",
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.98,
+            "source_section": "Deal of the Day",
+            "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+          },
+          {
+            "deal_id": "amazon-3",
+            "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+            "discount": "15%",
+            "coupon_code": "KINDLE15",
+            "expiry": null,
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.9000000000000001,
+            "source_section": "Deal of the Day",
+            "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+          }
+        ],
+        "merchant_classifications": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "amazon",
+          "merchant_name": "Amazon",
+          "success": true,
+          "latency_ms": 23,
+          "token_estimate": 72,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "amazon-1",
+              "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "classification": "Updated",
+              "reason": "Discount differs from mock DB",
+              "db_snapshot": {
+                "deal_id": "amazon-echo-30",
+                "headline": "Flat 30% off on Echo devices",
+                "discount": "30%",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": "Prime members only",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "amazon-1",
+                "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "discount": "30% off",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.98,
+                "source_section": "Deal of the Day",
+                "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              }
+            },
+            {
+              "deal_id": "amazon-2",
+              "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "classification": "Updated",
+              "reason": "Discount differs from mock DB",
+              "db_snapshot": {
+                "deal_id": "amazon-echo-30",
+                "headline": "Flat 30% off on Echo devices",
+                "discount": "30%",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": "Prime members only",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "amazon-2",
+                "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "discount": "30% off",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.98,
+                "source_section": "Deal of the Day",
+                "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+              }
+            },
+            {
+              "deal_id": "amazon-3",
+              "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "classification": "Stale",
+              "reason": "Canonical record is marked stale in mock DB",
+              "db_snapshot": {
+                "deal_id": "amazon-kindle-15",
+                "headline": "Save 15% on Kindle",
+                "discount": "15%",
+                "coupon_code": "KINDLE15",
+                "expiry": "2026-05-12",
+                "conditions": "Expired inventory cleanup",
+                "deal_type": "coupon",
+                "status": "Stale"
+              },
+              "extracted_snapshot": {
+                "deal_id": "amazon-3",
+                "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "discount": "15%",
+                "coupon_code": "KINDLE15",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.9000000000000001,
+                "source_section": "Deal of the Day",
+                "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              }
+            }
+          ],
+          "fresh_count": 0,
+          "stale_count": 1,
+          "missing_count": 0,
+          "updated_count": 2
+        },
+        "merchant_results": [
+          {
+            "deal_id": "amazon-1",
+            "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+            "classification": "Updated",
+            "reason": "Discount differs from mock DB",
+            "db_snapshot": {
+              "deal_id": "amazon-echo-30",
+              "headline": "Flat 30% off on Echo devices",
+              "discount": "30%",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": "Prime members only",
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {
+              "deal_id": "amazon-1",
+              "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "discount": "30% off",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.98,
+              "source_section": "Deal of the Day",
+              "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            }
+          },
+          {
+            "deal_id": "amazon-2",
+            "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+            "classification": "Updated",
+            "reason": "Discount differs from mock DB",
+            "db_snapshot": {
+              "deal_id": "amazon-echo-30",
+              "headline": "Flat 30% off on Echo devices",
+              "discount": "30%",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": "Prime members only",
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {
+              "deal_id": "amazon-2",
+              "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "discount": "30% off",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.98,
+              "source_section": "Deal of the Day",
+              "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+            }
+          },
+          {
+            "deal_id": "amazon-3",
+            "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+            "classification": "Stale",
+            "reason": "Canonical record is marked stale in mock DB",
+            "db_snapshot": {
+              "deal_id": "amazon-kindle-15",
+              "headline": "Save 15% on Kindle",
+              "discount": "15%",
+              "coupon_code": "KINDLE15",
+              "expiry": "2026-05-12",
+              "conditions": "Expired inventory cleanup",
+              "deal_type": "coupon",
+              "status": "Stale"
+            },
+            "extracted_snapshot": {
+              "deal_id": "amazon-3",
+              "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "discount": "15%",
+              "coupon_code": "KINDLE15",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.9000000000000001,
+              "source_section": "Deal of the Day",
+              "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            }
+          }
+        ],
+        "tool_calls": 4,
+        "failures": 0
+      },
+      "current_merchant": "Amazon",
+      "partial_report": {
+        "merchant_id": "amazon",
+        "merchant_name": "Amazon",
+        "reason": "deal classification completed from compare_db_tool",
+        "completed_actions": [
+          "fetch_html_tool",
+          "parse_html_tool",
+          "extract_deals_tool",
+          "compare_db_tool"
+        ],
+        "failed_tools": [],
+        "observations": [
+          "{\"tool_name\": \"fetch_html_tool\", \"success\": true, \"latency_ms\": 157, \"token_estimate\": 206, \"confidence\": 0.98, \"output_summary\": \"fetched html length=504\", \"payload\": {\"tool_name\": \"fetch_html_tool\", \"merchant_id\": \"amazon\", \"merchant_name\": \"Amazon\", \"success\": true, \"latency_ms\": 153, \"token_estimate\": 168, \"confidence\": 0.98, \"source\": \"origin\", \"warnings\": [], \"html\": \"\\n    <html><body>\\n      <section id=\\\"deal-of-day\\\"><h2>Deal of the Day</h2>\\n        <div class=\\\"deal-card\\\"><span class=\\\"headline\\\">Flat 30% off on Echo devices</span>\\n        <span class=\\\"coupon\\\">Use code ECHO30</span><span class=\\\"expiry\\\">Valid till 31 May 2026</span></div>\\n        <div class=\\\"deal-card stale\\\"><span class=\\\"headline\\\">Save 15% on Kindle</span>\\n        <span class=\\\"coupon\\\">Use code KINDLE15</span><span class=\\\"expiry\\\">Expired on 12 May 2026</span></div>\\n      </section></body></html>\\n    \", \"final_url\": \"https://example.com/amazon\", \"status_code\": 200, \"content_length\": 504}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"parse_html_tool\", \"success\": true, \"latency_ms\": 3, \"token_estimate\": 300, \"confidence\": 0.9, \"output_summary\": \"parsed sections=3 malformed=0\", \"payload\": {\"tool_name\": \"parse_html_tool\", \"merchant_id\": \"amazon\", \"merchant_name\": \"Amazon\", \"success\": true, \"latency_ms\": 2, \"token_estimate\": 126, \"confidence\": 0.9, \"source\": null, \"warnings\": [], \"title\": \"Amazon\", \"meta_description\": \"\", \"sections\": [{\"heading\": \"Deal of the Day\", \"text\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"tag\": \"section\", \"attributes\": {\"id\": \"deal-of-day\"}}, {\"heading\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"text\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"tag\": \"div\", \"attributes\": {}}, {\"heading\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"text\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"tag\": \"div\", \"attributes\": {}}], \"structured_text\": [\"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"], \"links\": [], \"malformed_nodes\": 0}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"extract_deals_tool\", \"success\": true, \"latency_ms\": 9, \"token_estimate\": 419, \"confidence\": 0.98, \"output_summary\": \"extracted deals=3\", \"payload\": {\"tool_name\": \"extract_deals_tool\", \"merchant_id\": \"amazon\", \"merchant_name\": \"Amazon\", \"success\": true, \"latency_ms\": 6, \"token_estimate\": 126, \"confidence\": 0.98, \"source\": null, \"warnings\": [], \"deals\": [{\"deal_id\": \"amazon-1\", \"headline\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"discount\": \"30% off\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.98, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"}, {\"deal_id\": \"amazon-2\", \"headline\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"discount\": \"30% off\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.98, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\"}, {\"deal_id\": \"amazon-3\", \"headline\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"discount\": \"15%\", \"coupon_code\": \"KINDLE15\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.9000000000000001, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"}], \"detected_patterns\": [\"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2\", \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"]}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}",
+          "{\"tool_name\": \"compare_db_tool\", \"success\": true, \"latency_ms\": 26, \"token_estimate\": 727, \"confidence\": 0.84, \"output_summary\": \"classification fresh=0 stale=1 missing=0 updated=2\", \"payload\": {\"tool_name\": \"compare_db_tool\", \"merchant_id\": \"amazon\", \"merchant_name\": \"Amazon\", \"success\": true, \"latency_ms\": 23, \"token_estimate\": 72, \"confidence\": 0.84, \"source\": null, \"warnings\": [], \"comparisons\": [{\"deal_id\": \"amazon-1\", \"headline\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"classification\": \"Updated\", \"reason\": \"Discount differs from mock DB\", \"db_snapshot\": {\"deal_id\": \"amazon-echo-30\", \"headline\": \"Flat 30% off on Echo devices\", \"discount\": \"30%\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": \"Prime members only\", \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {\"deal_id\": \"amazon-1\", \"headline\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"discount\": \"30% off\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.98, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"}}, {\"deal_id\": \"amazon-2\", \"headline\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"classification\": \"Updated\", \"reason\": \"Discount differs from mock DB\", \"db_snapshot\": {\"deal_id\": \"amazon-echo-30\", \"headline\": \"Flat 30% off on Echo devices\", \"discount\": \"30%\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": \"Prime members only\", \"deal_type\": \"coupon\", \"status\": \"Fresh\"}, \"extracted_snapshot\": {\"deal_id\": \"amazon-2\", \"headline\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\", \"discount\": \"30% off\", \"coupon_code\": \"ECHO30\", \"expiry\": \"2026-05-31\", \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.98, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026\"}}, {\"deal_id\": \"amazon-3\", \"headline\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"classification\": \"Stale\", \"reason\": \"Canonical record is marked stale in mock DB\", \"db_snapshot\": {\"deal_id\": \"amazon-kindle-15\", \"headline\": \"Save 15% on Kindle\", \"discount\": \"15%\", \"coupon_code\": \"KINDLE15\", \"expiry\": \"2026-05-12\", \"conditions\": \"Expired inventory cleanup\", \"deal_type\": \"coupon\", \"status\": \"Stale\"}, \"extracted_snapshot\": {\"deal_id\": \"amazon-3\", \"headline\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\", \"discount\": \"15%\", \"coupon_code\": \"KINDLE15\", \"expiry\": null, \"conditions\": null, \"deal_type\": \"coupon\", \"confidence\": 0.9000000000000001, \"source_section\": \"Deal of the Day\", \"raw_text\": \"Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026\"}}], \"fresh_count\": 0, \"stale_count\": 1, \"missing_count\": 0, \"updated_count\": 2}, \"retry_count\": 0, \"failure_kind\": null, \"recovery_signal\": null}"
+        ],
+        "failure_count": 0,
+        "tool_calls": 4
+      },
+      "extracted_deals": [
+        {
+          "deal_id": "amazon-1",
+          "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+          "discount": "30% off",
+          "coupon_code": "ECHO30",
+          "expiry": "2026-05-31",
+          "conditions": null,
+          "deal_type": "coupon",
+          "confidence": 0.98,
+          "source_section": "Deal of the Day",
+          "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+        },
+        {
+          "deal_id": "amazon-2",
+          "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+          "discount": "30% off",
+          "coupon_code": "ECHO30",
+          "expiry": "2026-05-31",
+          "conditions": null,
+          "deal_type": "coupon",
+          "confidence": 0.98,
+          "source_section": "Deal of the Day",
+          "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+        },
+        {
+          "deal_id": "amazon-3",
+          "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+          "discount": "15%",
+          "coupon_code": "KINDLE15",
+          "expiry": null,
+          "conditions": null,
+          "deal_type": "coupon",
+          "confidence": 0.9000000000000001,
+          "source_section": "Deal of the Day",
+          "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+        }
+      ],
+      "merchant_classifications": {
+        "tool_name": "compare_db_tool",
+        "merchant_id": "amazon",
+        "merchant_name": "Amazon",
+        "success": true,
+        "latency_ms": 23,
+        "token_estimate": 72,
+        "confidence": 0.84,
+        "source": null,
+        "warnings": [],
+        "comparisons": [
+          {
+            "deal_id": "amazon-1",
+            "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+            "classification": "Updated",
+            "reason": "Discount differs from mock DB",
+            "db_snapshot": {
+              "deal_id": "amazon-echo-30",
+              "headline": "Flat 30% off on Echo devices",
+              "discount": "30%",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": "Prime members only",
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {
+              "deal_id": "amazon-1",
+              "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "discount": "30% off",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.98,
+              "source_section": "Deal of the Day",
+              "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            }
+          },
+          {
+            "deal_id": "amazon-2",
+            "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+            "classification": "Updated",
+            "reason": "Discount differs from mock DB",
+            "db_snapshot": {
+              "deal_id": "amazon-echo-30",
+              "headline": "Flat 30% off on Echo devices",
+              "discount": "30%",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": "Prime members only",
+              "deal_type": "coupon",
+              "status": "Fresh"
+            },
+            "extracted_snapshot": {
+              "deal_id": "amazon-2",
+              "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "discount": "30% off",
+              "coupon_code": "ECHO30",
+              "expiry": "2026-05-31",
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.98,
+              "source_section": "Deal of the Day",
+              "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+            }
+          },
+          {
+            "deal_id": "amazon-3",
+            "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+            "classification": "Stale",
+            "reason": "Canonical record is marked stale in mock DB",
+            "db_snapshot": {
+              "deal_id": "amazon-kindle-15",
+              "headline": "Save 15% on Kindle",
+              "discount": "15%",
+              "coupon_code": "KINDLE15",
+              "expiry": "2026-05-12",
+              "conditions": "Expired inventory cleanup",
+              "deal_type": "coupon",
+              "status": "Stale"
+            },
+            "extracted_snapshot": {
+              "deal_id": "amazon-3",
+              "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "discount": "15%",
+              "coupon_code": "KINDLE15",
+              "expiry": null,
+              "conditions": null,
+              "deal_type": "coupon",
+              "confidence": 0.9000000000000001,
+              "source_section": "Deal of the Day",
+              "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+            }
+          }
+        ],
+        "fresh_count": 0,
+        "stale_count": 1,
+        "missing_count": 0,
+        "updated_count": 2
+      },
+      "merchant_results": [
+        {
+          "deal_id": "amazon-1",
+          "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+          "classification": "Updated",
+          "reason": "Discount differs from mock DB",
+          "db_snapshot": {
+            "deal_id": "amazon-echo-30",
+            "headline": "Flat 30% off on Echo devices",
+            "discount": "30%",
+            "coupon_code": "ECHO30",
+            "expiry": "2026-05-31",
+            "conditions": "Prime members only",
+            "deal_type": "coupon",
+            "status": "Fresh"
+          },
+          "extracted_snapshot": {
+            "deal_id": "amazon-1",
+            "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+            "discount": "30% off",
+            "coupon_code": "ECHO30",
+            "expiry": "2026-05-31",
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.98,
+            "source_section": "Deal of the Day",
+            "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+          }
+        },
+        {
+          "deal_id": "amazon-2",
+          "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+          "classification": "Updated",
+          "reason": "Discount differs from mock DB",
+          "db_snapshot": {
+            "deal_id": "amazon-echo-30",
+            "headline": "Flat 30% off on Echo devices",
+            "discount": "30%",
+            "coupon_code": "ECHO30",
+            "expiry": "2026-05-31",
+            "conditions": "Prime members only",
+            "deal_type": "coupon",
+            "status": "Fresh"
+          },
+          "extracted_snapshot": {
+            "deal_id": "amazon-2",
+            "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+            "discount": "30% off",
+            "coupon_code": "ECHO30",
+            "expiry": "2026-05-31",
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.98,
+            "source_section": "Deal of the Day",
+            "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+          }
+        },
+        {
+          "deal_id": "amazon-3",
+          "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+          "classification": "Stale",
+          "reason": "Canonical record is marked stale in mock DB",
+          "db_snapshot": {
+            "deal_id": "amazon-kindle-15",
+            "headline": "Save 15% on Kindle",
+            "discount": "15%",
+            "coupon_code": "KINDLE15",
+            "expiry": "2026-05-12",
+            "conditions": "Expired inventory cleanup",
+            "deal_type": "coupon",
+            "status": "Stale"
+          },
+          "extracted_snapshot": {
+            "deal_id": "amazon-3",
+            "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+            "discount": "15%",
+            "coupon_code": "KINDLE15",
+            "expiry": null,
+            "conditions": null,
+            "deal_type": "coupon",
+            "confidence": 0.9000000000000001,
+            "source_section": "Deal of the Day",
+            "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+          }
+        }
+      ],
+      "confidence_scores": {
+        "fetch_html_tool": 0.98,
+        "parse_html_tool": 0.9,
+        "extract_deals_tool": 0.98,
+        "compare_db_tool": 0.84
+      },
+      "current_observation": {
+        "tool_name": "compare_db_tool",
+        "success": true,
+        "latency_ms": 26,
+        "token_estimate": 727,
+        "confidence": 0.84,
+        "output_summary": "classification fresh=0 stale=1 missing=0 updated=2",
+        "payload": {
+          "tool_name": "compare_db_tool",
+          "merchant_id": "amazon",
+          "merchant_name": "Amazon",
+          "success": true,
+          "latency_ms": 23,
+          "token_estimate": 72,
+          "confidence": 0.84,
+          "source": null,
+          "warnings": [],
+          "comparisons": [
+            {
+              "deal_id": "amazon-1",
+              "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "classification": "Updated",
+              "reason": "Discount differs from mock DB",
+              "db_snapshot": {
+                "deal_id": "amazon-echo-30",
+                "headline": "Flat 30% off on Echo devices",
+                "discount": "30%",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": "Prime members only",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "amazon-1",
+                "headline": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "discount": "30% off",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.98,
+                "source_section": "Deal of the Day",
+                "raw_text": "Deal of the Day Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026 Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              }
+            },
+            {
+              "deal_id": "amazon-2",
+              "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+              "classification": "Updated",
+              "reason": "Discount differs from mock DB",
+              "db_snapshot": {
+                "deal_id": "amazon-echo-30",
+                "headline": "Flat 30% off on Echo devices",
+                "discount": "30%",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": "Prime members only",
+                "deal_type": "coupon",
+                "status": "Fresh"
+              },
+              "extracted_snapshot": {
+                "deal_id": "amazon-2",
+                "headline": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026",
+                "discount": "30% off",
+                "coupon_code": "ECHO30",
+                "expiry": "2026-05-31",
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.98,
+                "source_section": "Deal of the Day",
+                "raw_text": "Flat 30% off on Echo devices Use code ECHO30 Valid till 31 May 2026"
+              }
+            },
+            {
+              "deal_id": "amazon-3",
+              "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+              "classification": "Stale",
+              "reason": "Canonical record is marked stale in mock DB",
+              "db_snapshot": {
+                "deal_id": "amazon-kindle-15",
+                "headline": "Save 15% on Kindle",
+                "discount": "15%",
+                "coupon_code": "KINDLE15",
+                "expiry": "2026-05-12",
+                "conditions": "Expired inventory cleanup",
+                "deal_type": "coupon",
+                "status": "Stale"
+              },
+              "extracted_snapshot": {
+                "deal_id": "amazon-3",
+                "headline": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026",
+                "discount": "15%",
+                "coupon_code": "KINDLE15",
+                "expiry": null,
+                "conditions": null,
+                "deal_type": "coupon",
+                "confidence": 0.9000000000000001,
+                "source_section": "Deal of the Day",
+                "raw_text": "Save 15% on Kindle Use code KINDLE15 Expired on 12 May 2026"
+              }
+            }
+          ],
+          "fresh_count": 0,
+          "stale_count": 1,
+          "missing_count": 0,
+          "updated_count": 2
+        },
+        "retry_count": 0,
+        "failure_kind": null,
+        "recovery_signal": null
+      }
+    }
+  ]
+}

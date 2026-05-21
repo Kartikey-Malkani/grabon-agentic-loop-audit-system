@@ -1,0 +1,256 @@
+{
+  "scenario_id": "budget-max-tool-calls",
+  "category": "budget",
+  "description": "Halt when max tool calls are exceeded.",
+  "seed": 19,
+  "merchants": [
+    [
+      "amazon",
+      "Amazon"
+    ]
+  ],
+  "notes": "",
+  "states": [
+    {
+      "run_id": "fcc8cbf5-7783-449a-b043-acba457248fd",
+      "merchant_id": "amazon",
+      "merchant_name": "Amazon",
+      "current_phase": "HALT",
+      "current_action": {
+        "tool_name": "fetch_html_tool",
+        "arguments": {
+          "merchant_id": "amazon",
+          "merchant_name": "Amazon",
+          "step_index": 1,
+          "fallback_from": null,
+          "retry_count": 0,
+          "url": "https://example.com/amazon"
+        },
+        "timeout_seconds": 30.0,
+        "retry_policy": {
+          "max_attempts": 3,
+          "initial_backoff_seconds": 0.5,
+          "max_backoff_seconds": 8.0,
+          "jitter_ratio": 0.2,
+          "retry_on": [
+            "TRANSIENT"
+          ]
+        },
+        "expected_output": "fetch_html_tool structured output"
+      },
+      "objective": "Audit merchant deal pages and classify deal state",
+      "plan": [
+        "fetch_html_tool"
+      ],
+      "observations": [
+        "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 312, \"token_estimate\": 33, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"origin fetch rate limited\", \"details\": {\"status_code\": 429, \"merchant_id\": \"amazon\", \"url\": \"https://example.com/amazon\"}}, \"retry_count\": 0, \"failure_kind\": \"TRANSIENT\", \"recovery_signal\": null}"
+      ],
+      "completed_actions": [],
+      "failed_tools": [
+        "fetch_html_tool"
+      ],
+      "retry_counts": {
+        "fetch_html_tool": 1
+      },
+      "fallback_history": [],
+      "reasoning_trace": [
+        "plan::fetch_html_tool",
+        "failure[TRANSIENT]::fetch_html_tool::origin fetch rate limited",
+        "observe::fetch_html_tool::False"
+      ],
+      "decisions": [
+        {
+          "decision": "RETRY",
+          "next_phase": "ACT",
+          "rationale": "transient failure on fetch_html_tool; retrying",
+          "should_replan": false,
+          "should_retry": true,
+          "should_stop": false,
+          "fallback_tool": null
+        }
+      ],
+      "tool_history": [
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:15.155554+00:00",
+          "finished_at": "2026-05-21 10:08:15.155554+00:00",
+          "success": false,
+          "latency_ms": null,
+          "attempt": 1,
+          "error": "origin fetch rate limited",
+          "input_payload": {
+            "merchant_id": "amazon",
+            "merchant_name": "Amazon",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/amazon"
+          },
+          "output_payload": null
+        },
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:15.155554+00:00",
+          "finished_at": "2026-05-21 10:08:15.155554+00:00",
+          "success": false,
+          "latency_ms": 312,
+          "attempt": 1,
+          "error": "origin fetch rate limited",
+          "input_payload": {
+            "merchant_id": "amazon",
+            "merchant_name": "Amazon",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/amazon"
+          },
+          "output_payload": {
+            "tool_name": "fetch_html_tool",
+            "success": false,
+            "latency_ms": 312,
+            "token_estimate": 33,
+            "confidence": 0.0,
+            "output_summary": "fetched html length=0",
+            "payload": {
+              "error": "origin fetch rate limited",
+              "details": {
+                "status_code": 429,
+                "merchant_id": "amazon",
+                "url": "https://example.com/amazon"
+              }
+            },
+            "retry_count": 0,
+            "failure_kind": "TRANSIENT",
+            "recovery_signal": null
+          }
+        }
+      ],
+      "tool_outputs": {
+        "fetch_html_tool": {
+          "error": "origin fetch rate limited",
+          "details": {
+            "status_code": 429,
+            "merchant_id": "amazon",
+            "url": "https://example.com/amazon"
+          }
+        }
+      },
+      "step_history": [
+        {
+          "step_index": 1,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:15.195696+00:00",
+          "finished_at": "2026-05-21 10:08:15.195696+00:00",
+          "latency_ms": 412,
+          "token_estimate": 0,
+          "decision": "RETRY",
+          "action": {
+            "tool_name": "fetch_html_tool",
+            "arguments": {
+              "merchant_id": "amazon",
+              "merchant_name": "Amazon",
+              "step_index": 1,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/amazon"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 3,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "fetch_html_tool structured output"
+          },
+          "note": "transient failure on fetch_html_tool; retrying"
+        }
+      ],
+      "failure_count": 1,
+      "budget_usage": {
+        "token_estimate": 0,
+        "tool_calls": 1,
+        "failures": 1,
+        "iterations": 1,
+        "runtime_seconds": 1.0810165999573655
+      },
+      "started_at": "2026-05-21 10:08:14.760415+00:00",
+      "last_updated_at": "2026-05-21 10:08:15.841075+00:00",
+      "budget": {
+        "max_tokens": 25000,
+        "max_tool_calls": 1,
+        "max_runtime_seconds": 30.0,
+        "max_failures": 5,
+        "max_iterations": 10
+      },
+      "finished": true,
+      "halted": true,
+      "halt_reason": "tool-call budget exceeded",
+      "final_summary": {
+        "merchant_id": "amazon",
+        "merchant_name": "Amazon",
+        "halted": true,
+        "halt_reason": "tool-call budget exceeded",
+        "completed_actions": [],
+        "failed_tools": [
+          "fetch_html_tool"
+        ],
+        "retry_counts": {
+          "fetch_html_tool": 1
+        },
+        "fallback_history": [],
+        "confidence_scores": {
+          "fetch_html_tool": 0.0
+        },
+        "extracted_deals": [],
+        "merchant_classifications": {},
+        "merchant_results": [],
+        "tool_calls": 2,
+        "failures": 1
+      },
+      "current_merchant": "Amazon",
+      "partial_report": {
+        "merchant_id": "amazon",
+        "merchant_name": "Amazon",
+        "reason": "tool-call budget exceeded",
+        "completed_actions": [],
+        "failed_tools": [
+          "fetch_html_tool"
+        ],
+        "observations": [
+          "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 312, \"token_estimate\": 33, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"origin fetch rate limited\", \"details\": {\"status_code\": 429, \"merchant_id\": \"amazon\", \"url\": \"https://example.com/amazon\"}}, \"retry_count\": 0, \"failure_kind\": \"TRANSIENT\", \"recovery_signal\": null}"
+        ],
+        "failure_count": 1,
+        "tool_calls": 2
+      },
+      "extracted_deals": [],
+      "merchant_classifications": {},
+      "merchant_results": [],
+      "confidence_scores": {
+        "fetch_html_tool": 0.0
+      },
+      "current_observation": {
+        "tool_name": "fetch_html_tool",
+        "success": false,
+        "latency_ms": 312,
+        "token_estimate": 33,
+        "confidence": 0.0,
+        "output_summary": "fetched html length=0",
+        "payload": {
+          "error": "origin fetch rate limited",
+          "details": {
+            "status_code": 429,
+            "merchant_id": "amazon",
+            "url": "https://example.com/amazon"
+          }
+        },
+        "retry_count": 0,
+        "failure_kind": "TRANSIENT",
+        "recovery_signal": null
+      }
+    }
+  ]
+}

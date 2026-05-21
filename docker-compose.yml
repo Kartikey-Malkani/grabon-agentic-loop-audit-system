@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  grabon:
+    build: .
+    volumes:
+      - ./:/app
+    environment:
+      - LOG_LEVEL=INFO
+    ports:
+      - "8080:8080"
+    command: ["python", "run.py", "dashboard"]

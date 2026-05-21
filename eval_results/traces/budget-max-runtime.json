@@ -1,0 +1,86 @@
+{
+  "scenario_id": "budget-max-runtime",
+  "category": "budget",
+  "description": "Halt when runtime budget is exceeded.",
+  "seed": 20,
+  "merchants": [
+    [
+      "amazon",
+      "Amazon"
+    ]
+  ],
+  "notes": "",
+  "states": [
+    {
+      "run_id": "42c68ff9-3ca8-4742-ba09-9d11eda98491",
+      "merchant_id": "amazon",
+      "merchant_name": "Amazon",
+      "current_phase": "HALT",
+      "current_action": null,
+      "objective": "Audit merchant deal pages and classify deal state",
+      "plan": [],
+      "observations": [],
+      "completed_actions": [],
+      "failed_tools": [],
+      "retry_counts": {},
+      "fallback_history": [],
+      "reasoning_trace": [],
+      "decisions": [],
+      "tool_history": [],
+      "tool_outputs": {},
+      "step_history": [],
+      "failure_count": 0,
+      "budget_usage": {
+        "token_estimate": 0,
+        "tool_calls": 0,
+        "failures": 0,
+        "iterations": 0,
+        "runtime_seconds": 0.045829600014258176
+      },
+      "started_at": "2026-05-21 10:08:15.842161+00:00",
+      "last_updated_at": "2026-05-21 10:08:15.887887+00:00",
+      "budget": {
+        "max_tokens": 25000,
+        "max_tool_calls": 25,
+        "max_runtime_seconds": 0.0001,
+        "max_failures": 5,
+        "max_iterations": 50
+      },
+      "finished": true,
+      "halted": true,
+      "halt_reason": "runtime budget exceeded",
+      "final_summary": {
+        "merchant_id": "amazon",
+        "merchant_name": "Amazon",
+        "halted": true,
+        "halt_reason": "runtime budget exceeded",
+        "completed_actions": [],
+        "failed_tools": [],
+        "retry_counts": {},
+        "fallback_history": [],
+        "confidence_scores": {},
+        "extracted_deals": [],
+        "merchant_classifications": {},
+        "merchant_results": [],
+        "tool_calls": 0,
+        "failures": 0
+      },
+      "current_merchant": "Amazon",
+      "partial_report": {
+        "merchant_id": "amazon",
+        "merchant_name": "Amazon",
+        "reason": "runtime budget exceeded",
+        "completed_actions": [],
+        "failed_tools": [],
+        "observations": [],
+        "failure_count": 0,
+        "tool_calls": 0
+      },
+      "extracted_deals": [],
+      "merchant_classifications": {},
+      "merchant_results": [],
+      "confidence_scores": {},
+      "current_observation": null
+    }
+  ]
+}

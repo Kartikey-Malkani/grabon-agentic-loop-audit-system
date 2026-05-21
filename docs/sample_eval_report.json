@@ -1,0 +1,24 @@
+{
+	"copied_from": "eval_results/latest.json",
+	"report":
+	{
+		"aggregate_metrics": {
+			"total": 13,
+			"passed": 13,
+			"failed": 0,
+			"warnings": 0,
+			"success_rate": 1.0,
+			"recovery_success_rate": 1.0,
+			"average_retries": 0.867,
+			"average_latency_ms": 67.66,
+			"partial_completion_rate": 1.0,
+			"fallback_frequency": 0.133,
+			"tool_failure_distribution": {
+				"fetch_html_tool": 8,
+				"google_cache_tool": 4,
+				"extract_deals_tool": 1
+			}
+		}
+	}
+}
+

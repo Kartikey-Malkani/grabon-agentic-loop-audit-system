@@ -1,0 +1,5 @@
+# Optional model clients. These may require newer pydantic versions.
+# Install only if you understand the compatibility implications.
+openai>=0.27
+google-genai>=0.1
+ollama>=0.0.5

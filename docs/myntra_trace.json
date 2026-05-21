@@ -1,0 +1,16 @@
+{
+  "merchant_trace":
+  {
+    "run_id": "9776e583-10a3-45e5-bc64-35c0da007e28",
+    "merchant_id": "myntra",
+    "merchant_name": "Myntra",
+    "current_phase": "HALT",
+    "completed_actions": ["fetch_html_tool", "parse_html_tool", "extract_deals_tool", "compare_db_tool"],
+    "tool_calls": 4,
+    "final_summary": {
+      "halted": true,
+      "halt_reason": "deal classification completed from compare_db_tool",
+      "extracted_deals_count": 7
+    }
+  }
+}

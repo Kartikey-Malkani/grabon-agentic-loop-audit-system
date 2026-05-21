@@ -1,0 +1,371 @@
+{
+  "scenario_id": "impossible-empty-content",
+  "category": "impossible",
+  "description": "Empty merchant content that can only degrade partially.",
+  "seed": 22,
+  "merchants": [
+    [
+      "empty-merchant",
+      "Empty Merchant"
+    ]
+  ],
+  "notes": "",
+  "states": [
+    {
+      "run_id": "1b14eff9-3d7d-4d3d-992b-d58a02ddb197",
+      "merchant_id": "empty-merchant",
+      "merchant_name": "Empty Merchant",
+      "current_phase": "HALT",
+      "current_action": {
+        "tool_name": "google_cache_tool",
+        "arguments": {
+          "merchant_id": "empty-merchant",
+          "merchant_name": "Empty Merchant",
+          "step_index": 2,
+          "fallback_from": "fetch_html_tool->google_cache_tool",
+          "retry_count": 0,
+          "url": "https://example.com/empty-merchant"
+        },
+        "timeout_seconds": 30.0,
+        "retry_policy": {
+          "max_attempts": 2,
+          "initial_backoff_seconds": 0.5,
+          "max_backoff_seconds": 8.0,
+          "jitter_ratio": 0.2,
+          "retry_on": [
+            "TRANSIENT"
+          ]
+        },
+        "expected_output": "google_cache_tool structured output"
+      },
+      "objective": "Audit merchant deal pages and classify deal state",
+      "plan": [
+        "fetch_html_tool",
+        "google_cache_tool"
+      ],
+      "observations": [
+        "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 170, \"token_estimate\": 33, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"origin page returned no HTML\", \"details\": {\"merchant_id\": \"empty-merchant\", \"url\": \"https://example.com/empty-merchant\"}}, \"retry_count\": 0, \"failure_kind\": \"PERSISTENT\", \"recovery_signal\": \"fallback_required\"}",
+        "{\"tool_name\": \"google_cache_tool\", \"success\": false, \"latency_ms\": 155, \"token_estimate\": 28, \"confidence\": 0.0, \"output_summary\": \"cache age_days=0\", \"payload\": {\"error\": \"google cache had no usable snapshot\", \"details\": {\"merchant_id\": \"empty-merchant\", \"cache_key\": null}}, \"retry_count\": 0, \"failure_kind\": \"PERSISTENT\", \"recovery_signal\": \"fallback_required\"}"
+      ],
+      "completed_actions": [],
+      "failed_tools": [
+        "fetch_html_tool",
+        "google_cache_tool"
+      ],
+      "retry_counts": {
+        "fetch_html_tool": 1,
+        "google_cache_tool": 1
+      },
+      "fallback_history": [
+        "fetch_html_tool->google_cache_tool"
+      ],
+      "reasoning_trace": [
+        "plan::fetch_html_tool",
+        "failure[PERSISTENT]::fetch_html_tool::origin page returned no HTML",
+        "observe::fetch_html_tool::False",
+        "plan::google_cache_tool",
+        "failure[PERSISTENT]::google_cache_tool::google cache had no usable snapshot",
+        "observe::google_cache_tool::False"
+      ],
+      "decisions": [
+        {
+          "decision": "FALLBACK",
+          "next_phase": "PLAN",
+          "rationale": "persistent failure on fetch_html_tool; switching to fallback google_cache_tool",
+          "should_replan": false,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": "google_cache_tool"
+        },
+        {
+          "decision": "REPLAN",
+          "next_phase": "PLAN",
+          "rationale": "persistent failure on google_cache_tool; replanning",
+          "should_replan": true,
+          "should_retry": false,
+          "should_stop": false,
+          "fallback_tool": null
+        }
+      ],
+      "tool_history": [
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:16.367749+00:00",
+          "finished_at": "2026-05-21 10:08:16.367749+00:00",
+          "success": false,
+          "latency_ms": null,
+          "attempt": 1,
+          "error": "origin page returned no HTML",
+          "input_payload": {
+            "merchant_id": "empty-merchant",
+            "merchant_name": "Empty Merchant",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/empty-merchant"
+          },
+          "output_payload": null
+        },
+        {
+          "tool_name": "fetch_html_tool",
+          "started_at": "2026-05-21 10:08:16.368296+00:00",
+          "finished_at": "2026-05-21 10:08:16.368296+00:00",
+          "success": false,
+          "latency_ms": 170,
+          "attempt": 1,
+          "error": "origin page returned no HTML",
+          "input_payload": {
+            "merchant_id": "empty-merchant",
+            "merchant_name": "Empty Merchant",
+            "step_index": 1,
+            "fallback_from": null,
+            "retry_count": 0,
+            "url": "https://example.com/empty-merchant"
+          },
+          "output_payload": {
+            "tool_name": "fetch_html_tool",
+            "success": false,
+            "latency_ms": 170,
+            "token_estimate": 33,
+            "confidence": 0.0,
+            "output_summary": "fetched html length=0",
+            "payload": {
+              "error": "origin page returned no HTML",
+              "details": {
+                "merchant_id": "empty-merchant",
+                "url": "https://example.com/empty-merchant"
+              }
+            },
+            "retry_count": 0,
+            "failure_kind": "PERSISTENT",
+            "recovery_signal": "fallback_required"
+          }
+        },
+        {
+          "tool_name": "google_cache_tool",
+          "started_at": "2026-05-21 10:08:16.785039+00:00",
+          "finished_at": "2026-05-21 10:08:16.785039+00:00",
+          "success": false,
+          "latency_ms": null,
+          "attempt": 1,
+          "error": "google cache had no usable snapshot",
+          "input_payload": {
+            "merchant_id": "empty-merchant",
+            "merchant_name": "Empty Merchant",
+            "step_index": 2,
+            "fallback_from": "fetch_html_tool->google_cache_tool",
+            "retry_count": 0,
+            "url": "https://example.com/empty-merchant"
+          },
+          "output_payload": null
+        },
+        {
+          "tool_name": "google_cache_tool",
+          "started_at": "2026-05-21 10:08:16.785560+00:00",
+          "finished_at": "2026-05-21 10:08:16.785560+00:00",
+          "success": false,
+          "latency_ms": 155,
+          "attempt": 1,
+          "error": "google cache had no usable snapshot",
+          "input_payload": {
+            "merchant_id": "empty-merchant",
+            "merchant_name": "Empty Merchant",
+            "step_index": 2,
+            "fallback_from": "fetch_html_tool->google_cache_tool",
+            "retry_count": 0,
+            "url": "https://example.com/empty-merchant"
+          },
+          "output_payload": {
+            "tool_name": "google_cache_tool",
+            "success": false,
+            "latency_ms": 155,
+            "token_estimate": 28,
+            "confidence": 0.0,
+            "output_summary": "cache age_days=0",
+            "payload": {
+              "error": "google cache had no usable snapshot",
+              "details": {
+                "merchant_id": "empty-merchant",
+                "cache_key": null
+              }
+            },
+            "retry_count": 0,
+            "failure_kind": "PERSISTENT",
+            "recovery_signal": "fallback_required"
+          }
+        }
+      ],
+      "tool_outputs": {
+        "fetch_html_tool": {
+          "error": "origin page returned no HTML",
+          "details": {
+            "merchant_id": "empty-merchant",
+            "url": "https://example.com/empty-merchant"
+          }
+        },
+        "google_cache_tool": {
+          "error": "google cache had no usable snapshot",
+          "details": {
+            "merchant_id": "empty-merchant",
+            "cache_key": null
+          }
+        }
+      },
+      "step_history": [
+        {
+          "step_index": 1,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:16.558908+00:00",
+          "finished_at": "2026-05-21 10:08:16.558908+00:00",
+          "latency_ms": 432,
+          "token_estimate": 0,
+          "decision": "FALLBACK",
+          "action": {
+            "tool_name": "fetch_html_tool",
+            "arguments": {
+              "merchant_id": "empty-merchant",
+              "merchant_name": "Empty Merchant",
+              "step_index": 1,
+              "fallback_from": null,
+              "retry_count": 0,
+              "url": "https://example.com/empty-merchant"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 3,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "fetch_html_tool structured output"
+          },
+          "note": "persistent failure on fetch_html_tool; switching to fallback google_cache_tool"
+        },
+        {
+          "step_index": 2,
+          "phase": "DECIDE",
+          "started_at": "2026-05-21 10:08:16.875875+00:00",
+          "finished_at": "2026-05-21 10:08:16.875875+00:00",
+          "latency_ms": 288,
+          "token_estimate": 0,
+          "decision": "REPLAN",
+          "action": {
+            "tool_name": "google_cache_tool",
+            "arguments": {
+              "merchant_id": "empty-merchant",
+              "merchant_name": "Empty Merchant",
+              "step_index": 2,
+              "fallback_from": "fetch_html_tool->google_cache_tool",
+              "retry_count": 0,
+              "url": "https://example.com/empty-merchant"
+            },
+            "timeout_seconds": 30.0,
+            "retry_policy": {
+              "max_attempts": 2,
+              "initial_backoff_seconds": 0.5,
+              "max_backoff_seconds": 8.0,
+              "jitter_ratio": 0.2,
+              "retry_on": [
+                "TRANSIENT"
+              ]
+            },
+            "expected_output": "google_cache_tool structured output"
+          },
+          "note": "persistent failure on google_cache_tool; replanning"
+        }
+      ],
+      "failure_count": 2,
+      "budget_usage": {
+        "token_estimate": 0,
+        "tool_calls": 2,
+        "failures": 2,
+        "iterations": 2,
+        "runtime_seconds": 0.8422218000050634
+      },
+      "started_at": "2026-05-21 10:08:16.084661+00:00",
+      "last_updated_at": "2026-05-21 10:08:16.926874+00:00",
+      "budget": {
+        "max_tokens": 25000,
+        "max_tool_calls": 3,
+        "max_runtime_seconds": 10.0,
+        "max_failures": 3,
+        "max_iterations": 4
+      },
+      "finished": true,
+      "halted": true,
+      "halt_reason": "tool-call budget exceeded",
+      "final_summary": {
+        "merchant_id": "empty-merchant",
+        "merchant_name": "Empty Merchant",
+        "halted": true,
+        "halt_reason": "tool-call budget exceeded",
+        "completed_actions": [],
+        "failed_tools": [
+          "fetch_html_tool",
+          "google_cache_tool"
+        ],
+        "retry_counts": {
+          "fetch_html_tool": 1,
+          "google_cache_tool": 1
+        },
+        "fallback_history": [
+          "fetch_html_tool->google_cache_tool"
+        ],
+        "confidence_scores": {
+          "fetch_html_tool": 0.0,
+          "google_cache_tool": 0.0
+        },
+        "extracted_deals": [],
+        "merchant_classifications": {},
+        "merchant_results": [],
+        "tool_calls": 4,
+        "failures": 2
+      },
+      "current_merchant": "Empty Merchant",
+      "partial_report": {
+        "merchant_id": "empty-merchant",
+        "merchant_name": "Empty Merchant",
+        "reason": "tool-call budget exceeded",
+        "completed_actions": [],
+        "failed_tools": [
+          "fetch_html_tool",
+          "google_cache_tool"
+        ],
+        "observations": [
+          "{\"tool_name\": \"fetch_html_tool\", \"success\": false, \"latency_ms\": 170, \"token_estimate\": 33, \"confidence\": 0.0, \"output_summary\": \"fetched html length=0\", \"payload\": {\"error\": \"origin page returned no HTML\", \"details\": {\"merchant_id\": \"empty-merchant\", \"url\": \"https://example.com/empty-merchant\"}}, \"retry_count\": 0, \"failure_kind\": \"PERSISTENT\", \"recovery_signal\": \"fallback_required\"}",
+          "{\"tool_name\": \"google_cache_tool\", \"success\": false, \"latency_ms\": 155, \"token_estimate\": 28, \"confidence\": 0.0, \"output_summary\": \"cache age_days=0\", \"payload\": {\"error\": \"google cache had no usable snapshot\", \"details\": {\"merchant_id\": \"empty-merchant\", \"cache_key\": null}}, \"retry_count\": 0, \"failure_kind\": \"PERSISTENT\", \"recovery_signal\": \"fallback_required\"}"
+        ],
+        "failure_count": 2,
+        "tool_calls": 4
+      },
+      "extracted_deals": [],
+      "merchant_classifications": {},
+      "merchant_results": [],
+      "confidence_scores": {
+        "fetch_html_tool": 0.0,
+        "google_cache_tool": 0.0
+      },
+      "current_observation": {
+        "tool_name": "google_cache_tool",
+        "success": false,
+        "latency_ms": 155,
+        "token_estimate": 28,
+        "confidence": 0.0,
+        "output_summary": "cache age_days=0",
+        "payload": {
+          "error": "google cache had no usable snapshot",
+          "details": {
+            "merchant_id": "empty-merchant",
+            "cache_key": null
+          }
+        },
+        "retry_count": 0,
+        "failure_kind": "PERSISTENT",
+        "recovery_signal": "fallback_required"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Total scenarios: 13
+PASS: 13
+FAIL: 0
+WARNING: 0
+Success rate: 1.000
+Recovery success rate: 1.000
+Average retries: 0.867
+Average latency ms: 67.66
+Fallback frequency: 0.133
+Partial completion rate: 1.000
